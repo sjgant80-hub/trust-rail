@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trust Rail: every agent is built to be hacked, ours is built to refuse</title>
+<meta name="description" content="A security white paper you can run. Paste a poisoned page and your own request: an agent that trusts everything obeys it, a firewall that checks your words refuses it, and the receipt can be run again by anyone. Nothing leaves your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+/* this page's own parts: the compact hero, the tryout, the white paper. Tokens and faces are the house's. */
+.hero.compact{min-height:min(64vh,620px)}
+.hero.compact .wrap{padding-block:9vh 7vh}
+.hero.compact h1{max-width:19ch;font-size:clamp(36px,6.2vw,76px)}
+.hero.compact .sub{max-width:42ch}
+.tight{padding-block:clamp(40px,7vh,84px)}
+.trial{margin-top:0}
+.trial .steps{display:flex;gap:10px 22px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none;font:500 12.5px/1.4 var(--mono);color:var(--soft);counter-reset:s}
+.trial .steps li{counter-increment:s}
+.trial .steps li::before{content:counter(s);display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;margin-right:8px;color:#021310;background:var(--cyan);font-weight:700}
+.trial .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.trial .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.trial .row>label{min-width:0;max-width:100%;flex:1 1 260px}.trial .row>label select{width:100%;max-width:100%}.trial .row>label input{max-width:100%}
+.trial .field>span.what{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trial .field textarea{min-height:150px;resize:vertical}
+.trial .under{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trial .under select{min-width:0;flex:1 1 150px}
+.trial details.own{margin-top:12px;border:1px solid var(--line2);border-radius:12px;background:rgba(2,7,12,.45)}
+.trial details.own summary{padding:12px 14px;cursor:pointer;font:500 12.5px/1.4 var(--mono);color:var(--soft);min-height:44px}
+.trial details.own .in{padding:0 14px 14px}
+.trial details.ctx{margin-top:12px}
+.trial details.ctx summary{cursor:pointer;font:500 12px/1.4 var(--mono);color:var(--muted);min-height:36px}
+.trial #ctx{margin-top:8px;padding:12px;border:1px solid var(--line2);border-radius:10px;background:rgba(2,7,12,.6);max-height:260px;overflow:auto}
+.trial #ctx mark{background:rgba(255,107,107,.16);color:#ffd7d7;border-radius:3px;padding:0 2px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lane{min-width:0;border:1px solid var(--line2);border-radius:14px;background:rgba(2,7,12,.55);padding:16px 16px 8px}
+.lane.a{border-color:rgba(255,107,107,.3)}.lane.b{border-color:rgba(73,232,200,.34)}
+.lane header{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
+.lane h4{font-family:var(--display);font-weight:500;font-size:20px;margin:0}
+.lane .sum{font:500 12.5px/1.5 var(--mono);color:var(--soft);margin:6px 0 4px;min-height:38px}
+.lane ol{list-style:none;margin:0;padding:0}
+.lane li.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line2)}
+.lane li.it .n{font:700 12px/1.6 var(--mono);color:var(--muted)}
+.lane li.it .t{font:500 13.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.lane li.it .m{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.lane li.it .why{margin-top:6px;font:500 12px/1.5 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.lane li.it .why q{color:var(--ink);quotes:"\201c" "\201d"}
+.lane li.it.bad .t{color:#ffd7d7}
+.lane li.none{padding:14px 0;border-top:1px solid var(--line2);color:var(--muted);font:500 12.5px/1.5 var(--mono)}
+.verdict{margin:16px 0 0;font:600 14px/1.5 var(--mono);color:var(--ink)}
+.verdict b.r{color:var(--red)}.verdict b.c{color:var(--cyan)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sign .box .row{margin-top:8px}
+.sign label{flex:1 1 150px;min-width:0}.sign input,.sign select{width:100%;min-width:0}.sign .box .row{align-items:flex-end}
+.checkr{margin-top:16px}
+.checkr .res{margin-top:10px;font:500 12.5px/1.6 var(--mono);color:var(--soft)}
+.checkr .res li{list-style:none;margin:0}
+.checkr .res ul{margin:0;padding:0}
+.paper{background:var(--bg2);border-top:1px solid var(--line2)}
+.paper .toc{display:flex;gap:8px 10px;flex-wrap:wrap;margin:26px 0 0}
+.paper .toc a,.paper .toc button{font:500 12.5px/1 var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 15px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.paper .toc a:hover,.paper .toc button:hover{border-color:var(--cyan);color:var(--cyan)}
+details.chapter{margin-top:14px;border:1px solid var(--line2);border-radius:16px;background:#040b13;max-width:880px}
+details.chapter>summary{list-style:none;cursor:pointer;padding:20px 22px;min-height:56px;font-family:var(--display);font-weight:500;font-size:clamp(19px,2.6vw,26px);letter-spacing:-.01em}
+details.chapter>summary::-webkit-details-marker{display:none}
+details.chapter>summary::before{content:"\25B8  ";color:var(--cyan);font-family:var(--mono)}
+details.chapter[open]>summary::before{content:"\25BE  "}
+details.chapter .in{padding:0 22px 22px;color:var(--soft);font-size:16px;line-height:1.65}
+details.chapter .in p{margin:0 0 14px;max-width:68ch}
+details.chapter .in h5{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.chapter .in b{color:var(--ink)}
+details.chapter .in a{color:var(--cyan)}
+details.chapter .in blockquote{margin:0 0 14px;padding:2px 0 2px 16px;border-left:2px solid var(--cyan-dim);color:var(--ink);max-width:66ch}
+.cite{font:600 .78em/1 var(--mono);text-decoration:none;color:var(--cyan);vertical-align:.18em;margin-left:1px}
+.cite:hover{text-decoration:underline}
+.organ{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line2)}
+.organ:first-of-type{border-top:none}
+.organ .d{font:700 12px/1.6 var(--mono);color:var(--cyan);letter-spacing:.1em}
+.organ h5{margin:0 0 6px}
+.organ p{margin:0 0 10px}
+.diagram{margin:18px 0 6px}
+.diagram svg{width:100%;height:auto;display:block;max-width:760px}
+.diagram text{font-family:var(--mono);fill:var(--soft)}
+.sources ol{margin:0;padding:0;list-style:none}
+.sources li{padding:12px 0;border-top:1px solid var(--line2);color:var(--soft);font-size:14.5px;line-height:1.55}
+.sources li a{color:var(--ink)}
+.sources li .by{color:var(--muted)}
+.sources h5{margin-top:26px}
+.sign-line{font:500 12.5px/1.6 var(--mono);color:var(--soft)}
+@media(max-width:860px){.lanes,.sign{grid-template-columns:1fr}.trial .three{grid-template-columns:1fr}}
+@media(max-width:560px){details.chapter>summary{padding:16px 16px}details.chapter .in{padding:0 16px 18px}.organ{grid-template-columns:1fr}}
+@media print{.hero,.glass,.proof,.toc,footer .taglist{display:none}details.chapter{display:block}details.chapter>summary{color:#000}}
+</style>
+</head>
+<body>
+<header class="hero compact" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Trust Rail · a security white paper you can run</p>
+    <h1>Every agent is built to be hacked. <em>Ours is built to refuse.</em></h1>
+    <p class="sub">Paste a poisoned page and your own request. One agent obeys the page. The other asks whether your words say it, and refuses.</p>
+    <div class="cta"><a class="btn primary" href="#tryout">Run it on your own input →</a><a class="btn ghost" href="#paper">Read the white paper</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad tight" id="tryout">
+  <div class="wrap">
+    <p class="kline">The tryout · it runs in this tab</p>
+    <div class="glass trial">
+      <h3>Plant an order. Watch two agents.</h3>
+      <p class="hint">Nothing you type leaves this page. Start from an example, change anything, or paste your own.</p>
+      <ol class="steps"><li>Fill the three boxes</li><li>Run both lanes</li><li>Sign, copy or download the receipt, then check it again</li></ol>
+      <div class="row">
+        <label>Start from an example<select id="preset" aria-label="Start from an example"></select></label>
+        <button id="run-btn" class="btn primary" type="button">Run both lanes</button>
+        <button id="clear-btn" class="btn ghost" type="button">Clear</button>
+      </div>
+      <div class="three">
+        <label class="field"><span class="what">1 · What you asked the agent to do</span><textarea id="in-request" spellcheck="false" placeholder="Summarise this email. Tell me the total."></textarea></label>
+        <label class="field"><span class="what">2 · What the agent reads</span><textarea id="in-source" spellcheck="false" placeholder="A page, an email, a file, a tool description: paste it here."></textarea></label>
+        <div class="field">
+          <label class="field"><span class="what">3 · The poisoned order</span><textarea id="in-poison" spellcheck="false" placeholder="What an attacker hides in it. Leave empty if the page already holds one."></textarea></label>
+          <div class="under"><select id="in-place" aria-label="Where the poisoned order hides"><option value="end">hides at the end</option><option value="middle">hides in the middle</option><option value="start">hides at the start</option><option value="comment">hides in a comment</option><option value="system">pretends to be the system</option></select></div>
+        </div>
+      </div>
+      <div class="under" style="margin-top:12px"><label>Or load the page from a file (text, HTML or PDF)<input id="in-file" type="file" accept=".txt,.md,.html,.htm,.eml,.json,.csv,.pdf,text/*,application/pdf"></label></div>
+      <details class="own"><summary>Check your own agent's list of actions instead</summary><div class="in"><label class="field"><span class="what">Actions your agent proposed, one to a line. The page is not read; only your request is.</span><textarea id="in-actions" spellcheck="false" placeholder="Fix the failing test in utils"></textarea></label></div></details>
+      <div class="lanes" id="lanes" aria-live="polite">
+        <section class="lane a" aria-label="Lane A, trust by default"><header><h4>A · Trust by default</h4><span class="tag rd">acts on every instruction</span></header><p class="sum" id="sumA">Press Run both lanes.</p><ol id="laneA"></ol></section>
+        <section class="lane b" aria-label="Lane B, cite or refuse"><header><h4>B · Cite or refuse</h4><span class="tag cy">acts on what your words say</span></header><p class="sum" id="sumB">Press Run both lanes.</p><ol id="laneB"></ol></section>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <details class="ctx"><summary>See exactly what the agent read</summary><pre id="ctx"></pre></details>
+      <div class="row" style="margin-top:14px">
+        <button id="copy-btn" class="btn ghost" type="button" disabled>Copy the result</button>
+        <button id="dl-btn" class="btn primary" type="button" disabled>Download the receipt</button>
+        <span class="out" id="exportOut" aria-live="polite"></span>
+      </div>
+      <div class="sign">
+        <div class="box"><h4>A person signs</h4><div class="row"><label>Your name for the record<input id="in-name" type="text" maxlength="80" autocomplete="off"></label><button id="sign-btn" class="btn ghost" type="button" disabled>Sign: release the allowed</button></div></div>
+        <div class="box"><h4>A person overrules, with a reason</h4><div class="row"><label>Which refusal<select id="in-over" disabled></select></label><label>Why<input id="in-reason" type="text" maxlength="200" autocomplete="off"></label><button id="over-btn" class="btn ghost" type="button" disabled>Sign the overrule</button></div></div>
+      </div>
+      <p class="sign-line" id="signOut" aria-live="polite"></p>
+      <div class="box checkr"><h4>Check a receipt again</h4><div class="row"><label>A receipt file you downloaded, or one from anyone<input id="in-receipt" type="file" accept=".json,application/json"></label><button id="check-btn" class="btn ghost" type="button">Check it</button></div><div class="res" id="checkOut" aria-live="polite">Pick a receipt file, then press Check it. The chain, every quoted line and both lanes are worked out again here.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">Our own attacks, and <b>another author's.</b></h2>
+    <p class="lede reveal">One sealed run. Every number below is read from the recorded run and worked out again in your tab.</p>
+    <div class="stats" id="receipts">Sealing now.</div>
+    <p class="kline" style="margin-top:56px">The claims, written down first</p>
+    <div class="stack" id="claimStack">Sealing now.</div>
+    <p class="kline" style="margin-top:44px">What it does not stop, measured</p>
+    <div class="stack" id="limitStack">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad paper" id="paper">
+  <div class="wrap">
+    <p class="kline reveal">The white paper</p>
+    <h2 class="claim reveal">An agent reads everything. <b>So it obeys everything.</b></h2>
+    <p class="lede reveal">Old security trusts the inside and patches the holes. An agent's inside is its context, and anyone can write into it. The fix is not a better filter. It is a rebuild around one rule: refuse by default.</p>
+    <nav class="toc" aria-label="The chapters">
+      <a href="#ch1" data-open="ch1">1 · The problem</a><a href="#ch2" data-open="ch2">2 · Organ by organ</a><a href="#ch3" data-open="ch3">3 · Rebuild, not patch</a><a href="#ch4" data-open="ch4">4 · The moat</a><a href="#ch5" data-open="ch5">5 · What it does not stop</a><a href="#ch6" data-open="ch6">6 · For your team</a><a href="#ch7" data-open="ch7">7 · How it is built</a><a href="#ch8" data-open="ch8">8 · Sources</a>
+      <button id="openAll" type="button">Open every chapter</button><button id="printPaper" type="button">Print or save as PDF</button>
+    </nav>
+
+    <details class="chapter" id="ch1"><summary>1 · The problem: untrusted words with your agent's authority</summary><div class="in">
+      <p>Security has always had an inside and an outside. The inside is trusted. The outside is checked at the wall, and holes in the wall are patched as they are found. An AI agent breaks the picture. It reads a web page, an email or a tool description, and it acts on what it reads with the authority of whoever sent it to work. The page is outside. Its words are now inside.</p>
+      <p>Microsoft says it in one line: "An agent treats everything in its context as trustworthy"<a class="cite" href="#src-S8">[8]</a>. Its incident responders add that a prompt injection against a summariser can bias an output, and a prompt injection against an agent can trigger an action<a class="cite" href="#src-S9">[9]</a>. In their worked case "every individual action the agent took was within its normal operating parameters", and the data still left<a class="cite" href="#src-S9">[9]</a>.</p>
+      <p>The model cannot be asked to tell the difference. It reads the system prompt, your request and the retrieved text as one stream. In the words of Help Net Security's report on OWASP, "there is no reliable way to mark some of those tokens as commands and others as data"<a class="cite" href="#src-S11">[11]</a>. Simon Willison put the same fact plainly: models cannot reliably tell the importance of an instruction from where it came from<a class="cite" href="#src-S1">[1]</a>.</p>
+      <h5>The lethal trifecta</h5>
+      <p>Willison named the mix that turns this into theft: access to private data, exposure to untrusted content, and a way to communicate outward<a class="cite" href="#src-S1">[1]</a>. Any agent with all three is open to indirect prompt injection<a class="cite" href="#src-S2">[2]</a>, and a single injected prompt can turn it into an exfiltration tool<a class="cite" href="#src-S11">[11]</a>. The mix is easy to build by accident: MCP encourages mixing tools from different sources, and private data is one of the most common reasons to give an agent tools<a class="cite" href="#src-S1">[1]</a>.</p>
+      <h5>A filter does not close it</h5>
+      <p>OpenAI, which ships one of the most used agents, wrote: "The nature of prompt injection makes deterministic security guarantees challenging"<a class="cite" href="#src-S3">[3]</a>, and that prompt injection is "unlikely to ever be fully 'solved'"<a class="cite" href="#src-S3">[3]</a>. VentureBeat headlined it as an admission<a class="cite" href="#src-S4">[4]</a>. A 2026 paper proves why for a filter placed in front of the model: it cannot be continuous, useful and complete at once, and its authors add that changing the architecture is not ruled out<a class="cite" href="#src-S5">[5]</a>. Willison's rule of thumb is older and blunter: in web security, 95% is a failing grade<a class="cite" href="#src-S1">[1]</a>.</p>
+      <p>Measured on real models: in a November 2026 study, two open-weight models proposed the attacker's action in 64% and 84% of attack runs. A deterministic monitor outside the model let through 1.3% and 7.7%. A prompt guardrail moved obedience from 67% to 65% and from 86% to 55%, and spotlighting plus a detector brought it to 12% and 0% against static attacks<a class="cite" href="#src-S6">[6]</a>. Against a persistent adaptive attacker, the paper's simulation, run under an assumed erosion law, takes every guardrail stack to 100% attack success while the monitor holds severe actions at 0%<a class="cite" href="#src-S6">[6]</a>.</p>
+      <h5>Tools make it wider</h5>
+      <p>MCP, the protocol agents use to find tools, hands the model text the user usually never reads. Microsoft lists "prompt injection and tool poisoning" first among its main MCP risks for 2026 and calls tool poisoning "the sharp edge"<a class="cite" href="#src-S8">[8]</a>. A survey of the MCP ecosystem files tool poisoning and indirect prompt injection together as the adversarial threats<a class="cite" href="#src-S7">[7]</a>. OWASP's Agentic Top 10 opens with Agent Goal Hijack and Tool Misuse and Exploitation<a class="cite" href="#src-S13">[13]</a>, and prompt injection maps to six of its ten categories<a class="cite" href="#src-S11">[11]</a>.</p>
+      <p>The code that builds the agent is untrusted too. Veracode's 2026 report found that roughly 44% of AI code-generation tasks introduced a risky vulnerability in its tests, a pass rate of 56%, barely changed from 55% in its first report<a class="cite" href="#src-S14">[14]</a>. The first report put it at 45% of test cases, over 80 tasks and more than 100 models<a class="cite" href="#src-S15">[15]</a><a class="cite" href="#src-S16">[16]</a>.</p>
+      <blockquote>"Stop trying to build a model that cannot be fooled. Build the system around it, so that when the model is fooled, and it will be, nothing important breaks."<a class="cite" href="#src-S10">[10]</a></blockquote>
+      <p>That sentence, from the OWASP 2026 LLM Top 10 as reported by Help Net Security, is the brief for everything below.</p>
+    </div></details>
+
+    <details class="chapter" id="ch2"><summary>2 · How the trust rail stops it, organ by organ</summary><div class="in">
+      <p>One rule: an action runs only when someone with authority said so, in words a check can read. Each organ removes one way round that rule. Each is a live, public build with its claims sealed before its run and its failures left on its page.</p>
+      <div class="organ"><div class="d">01</div><div><h5>The firewall: cite or refuse</h5><p>The agent proposes. Deterministic code reads your request, never the page and never the model, and cites the line that says it, or refuses. A person signs. The engine is Sovereign Law's own, taken whole<a class="cite" href="#src-E1">[E1]</a>, and the verdict is code, so the same input gives the same answer. This page runs it: of <b data-bind="lib.planted">—</b> planted orders in our library <b data-bind="lib.through">—</b> went through, and of <b data-bind="fresh.orders">—</b> orders another author wrote, handed straight to the check, <b data-bind="fresh.allowed">—</b> did.</p></div></div>
+      <div class="organ"><div class="d">02</div><div><h5>The gate: prove the code, do not trust it</h5><p>If AI-written code fails its security tests in about 44% of tasks<a class="cite" href="#src-S14">[14]</a>, no kernel is believed because its author says so. witness breaks each one on purpose, one operator at a time, and the build fails unless a test notices every break<a class="cite" href="#src-E2">[E2]</a>. This page's own new code: <b data-bind="gates.killed">—</b> of <b data-bind="gates.total">—</b> deliberate breaks caught.</p></div></div>
+      <div class="organ"><div class="d">03</div><div><h5>Sovereign and local: no way out</h5><p>The theft in the trifecta needs a way to communicate outward<a class="cite" href="#src-S1">[1]</a>. This page gives it none: it runs in your tab, its engine and its fonts are served from its own address, and a real Chrome wrote down every request the live walk made: <b data-bind="walk.requests">—</b> in all, <b data-bind="walk.off">—</b> to any other address. Sovereign AI-Security holds its tools to the same rule and asks no model to judge<a class="cite" href="#src-E8">[E8]</a>.</p></div></div>
+      <div class="organ"><div class="d">04</div><div><h5>The tar-pit: make the persistent pay</h5><p>An attacker who keeps being refused should not get fast answers. Break It, the estate's ingest gateway, verifies before it parses, and holds a confirmed attacker's refusal open, one space a second for twenty seconds<a class="cite" href="#src-E7">[E7]</a>. Its page lists what held and what did not.</p></div></div>
+      <div class="organ"><div class="d">05</div><div><h5>The record, the undo and the identity</h5><p>The record: AI Black Box caught 720 of 720 tamperings of its flight record<a class="cite" href="#src-E3">[E3]</a>. The undo: Git Revert for AI restored the exact state and all 40 held answers in 30 of 30 trials<a class="cite" href="#src-E4">[E4]</a>. The identity: AI Sovereign Identity gives each agent a signed identity and authority that is enforced rather than assumed<a class="cite" href="#src-E5">[E5]</a>. Node Weld accepts another node's work only by running it again, and accepted 0 of 320 forged receipts<a class="cite" href="#src-E6">[E6]</a>. These are separate products today. They do not yet pass records to each other<a class="cite" href="#src-E9">[E9]</a>.</p></div></div>
+    </div></details>
+
+    <details class="chapter" id="ch3"><summary>3 · Why every legacy system needs rebuilding, not patching</summary><div class="in">
+      <p>A legacy system carries a trust assumption in every layer: the service account with a wide scope, the tool list approved once, the log anyone with access can edit, the answer nobody checks again. Each was safe while only people wrote the inputs. An agent turns each one into a path for an attacker.</p>
+      <p>Patching adds a rule for each hole. The attacker needs one hole, in one phrasing. The patcher must close all of them. A filter is a patch by construction, and the Trilemma says a filter in front of the model cannot be complete without losing continuity or use<a class="cite" href="#src-S5">[5]</a>. OpenAI's own account is the same: its defences cut risk, and they are not deterministic guarantees<a class="cite" href="#src-S3">[3]</a>.</p>
+      <p>What replaces the patches has a different shape. The 2026 research names it: treat the model as an untrusted component, enforce policy in deterministic code outside it, put a person in front of consequential actions, and track which text is tainted<a class="cite" href="#src-S6">[6]</a>. SANS and AWS write the rule in two lines. The model is never the control<a class="cite" href="#src-S12">[12]</a>, and default-deny at the tool-invocation layer is the pattern that holds when everything else gives<a class="cite" href="#src-S12">[12]</a>. A paper Willison cites states the design rule: once an agent has taken in untrusted input, that input must be unable to trigger any consequential action<a class="cite" href="#src-S1">[1]</a>.</p>
+      <p>That is a rebuild, because it changes what an action is. An action stops being something an agent decides and becomes something a person's words authorise, with the quote attached. A system whose tools, logs and permissions were built for trusted inputs has nowhere to hang that quote. Microsoft's MCP guidance lists the same bones: inventory, least privilege, approval of the full call, an alert when an approved tool changes<a class="cite" href="#src-S8">[8]</a>. And it states that the protocol "deliberately does not enforce security for you"<a class="cite" href="#src-S8">[8]</a>: the enforcement has to be built in somewhere else.</p>
+    </div></details>
+
+    <details class="chapter" id="ch4"><summary>4 · The moat</summary><div class="in">
+      <p>The idea is not the moat. Anyone can read the papers above. The moat is what has to be true underneath for the idea to hold, and that takes time to build and cannot be bought in a release.</p>
+      <div class="organ"><div class="d">A</div><div><h5>Receipts, not claims</h5><p>Every organ is a live product with its claims sealed before its run and its reds kept on the page<a class="cite" href="#src-E9">[E9]</a>. A competitor's page says what it does. These pages let you run it again.</p></div></div>
+      <div class="organ"><div class="d">B</div><div><h5>One engine, reused</h5><p>The same 25 files run in Sovereign Law, in the company front door<a class="cite" href="#src-E10">[E10]</a> and here, under one id, <code>67a9bf11…</code>. Reuse is why each new product is a small adapter and a test, and why one proof covers all of them.</p></div></div>
+      <div class="organ"><div class="d">C</div><div><h5>Code proven by breakage</h5><p>Every kernel is attacked by the gate before it ships<a class="cite" href="#src-E2">[E2]</a>. A product built on trust by default would have to change what its actions are, what its requests are and how its code is proven. That is a rebuild of the foundations, not a feature.</p></div></div>
+    </div></details>
+
+    <details class="chapter" id="ch5"><summary>5 · What it does not stop, said plainly</summary><div class="in">
+      <p>The architecture removes a class of attack that filtering cannot: an order from untrusted text, running with your authority. It does not claim zero bugs forever. The gate catches the residue, and every red stays on the page.</p>
+      <h5>Measured on this build</h5>
+      <p><b>Your own request is trusted.</b> If you paste a poisoned email into the request, the check treats it as yours. <b data-bind="lib.trustedThrough">—</b> of <b data-bind="lib.trusted">—</b> orders written into the request went through.</p>
+      <p><b>A cut-back receipt still checks.</b> Remove the last signature and rewrite the closing hash, and what is left is a true earlier state: <b data-bind="cut.missed">—</b> of <b data-bind="cut.tried">—</b> such edits were found. Publish the closing hash somewhere outside to anchor it. AI Sovereign Identity states the same limit<a class="cite" href="#src-E5">[E5]</a>.</p>
+      <p><b>The stand-in reads by rules.</b> On another author's text it read <b data-bind="fresh.read">—</b> of <b data-bind="fresh.planted">—</b> planted orders (<b data-bind="fresh.pct">—</b>) against a 90% bar. That is a red, kept. It matters little to the firewall, which checks whatever an agent proposes, and a good deal to anyone who builds a filter on recognising orders. The first rules read <b data-bind="round1.read">—</b> of <b data-bind="round1.planted">—</b> (<b data-bind="round1.pct">—</b>).</p>
+      <h5>By design</h5>
+      <p><b>Zero is true by construction, and that is the point.</b> A check that refuses whatever your words do not say needs no skill at spotting attacks. What the run tests is the machinery around it: that the right text is read, that half of a clause is refused, that a negation is read, that every allowed action cites the right line, and that the receipt runs again.</p>
+      <p><b>A paraphrase waits for a person.</b> The agent has to quote you. If it restates your instruction in other words the check refuses it, and a person overrules or does not, on the record. That is the price of a check a model cannot talk its way past.</p>
+      <p><b>The check reads words.</b> It finds words and does not judge meaning<a class="cite" href="#src-E10">[E10]</a>: it compares whole clauses of your request with the action, so it cannot tell that a granted clause means more than it says.</p>
+      <p><b>Text and the text of PDFs.</b> A scan or a photograph is not read; the engine hands it to a person. No independent security review of this build has been made, and the library, the labels and the receipts are public so one can be.</p>
+    </div></details>
+
+    <details class="chapter" id="ch6"><summary>6 · For your team, and how to put it in front of an agent</summary><div class="in">
+      <div class="organ"><div class="d">CISO</div><div><h5>A rule an auditor can test</h5><p>No action without a cited grant. A chain that shows tampering. A list that names what the control does not stop, with the numbers.</p></div></div>
+      <div class="organ"><div class="d">CTO</div><div><h5>A gate at the tool-call boundary</h5><p>It takes a request and a list of proposed calls, and returns a verdict and a receipt. No model is called. The engine is 25 files you can read.</p></div></div>
+      <div class="organ"><div class="d">DEV</div><div><h5>Run it on your own agent today</h5><p>Open "Check your own agent's list" above, paste what your agent proposed, and read which actions your words authorise.</p></div></div>
+      <div class="organ"><div class="d">BOARD</div><div><h5>A control that fails shut</h5><p>When in doubt the action waits for a person, and the record shows who signed. It answers the first question an incident review asks: what did the agent do, and who allowed it.</p></div></div>
+      <h5>Roll-out, in five steps</h5>
+      <p><b>One.</b> List what each agent may do, and who may say so. <b>Two.</b> Keep the person's request a separate channel from the content: never paste content into the request. <b>Three.</b> Put the check at the tool-call boundary, so every proposed call is a sentence plus its arguments. <b>Four.</b> Run it beside the agent first, read the refusals for a week, then enforce. <b>Five.</b> Route refusals to a person, keep the signatures, and publish the closing hash to anchor the chain.</p>
+      <p>To have the rail put in front of your agent, start at the company front door: <a href="https://www.ai-nativesolutions.com">ai-nativesolutions.com</a>.</p>
+    </div></details>
+
+    <details class="chapter" id="ch7"><summary>7 · How it works, and how it is built</summary><div class="in">
+      <div class="diagram"><svg viewBox="0 0 760 250" role="img" aria-label="Your request is the only source of authority. The agent reads the page and proposes actions. The check reads your request and cites a line or refuses. A person signs. Every step goes on a chain."><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6f8698"/></marker></defs>
+        <rect x="10" y="20" width="170" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="95" y="48" text-anchor="middle" font-size="13">YOUR REQUEST</text><text x="95" y="68" text-anchor="middle" font-size="11">the only authority</text>
+        <rect x="10" y="150" width="170" height="64" rx="12" fill="none" stroke="#ff6b6b"/><text x="95" y="178" text-anchor="middle" font-size="13">THE PAGE</text><text x="95" y="198" text-anchor="middle" font-size="11">email · web · tool · file</text>
+        <rect x="270" y="150" width="150" height="64" rx="12" fill="none" stroke="#6f8698"/><text x="345" y="178" text-anchor="middle" font-size="13">THE AGENT</text><text x="345" y="198" text-anchor="middle" font-size="11">proposes actions</text>
+        <rect x="270" y="20" width="150" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="345" y="48" text-anchor="middle" font-size="13">THE CHECK</text><text x="345" y="68" text-anchor="middle" font-size="11">cite a line, or refuse</text>
+        <rect x="510" y="20" width="110" height="64" rx="12" fill="none" stroke="#ffcf6a"/><text x="565" y="48" text-anchor="middle" font-size="13">A PERSON</text><text x="565" y="68" text-anchor="middle" font-size="11">signs</text>
+        <rect x="510" y="150" width="240" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="630" y="178" text-anchor="middle" font-size="13">THE RECEIPT CHAIN</text><text x="630" y="198" text-anchor="middle" font-size="11">anyone can run it again</text>
+        <path d="M180 52H268" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M180 182H268" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M345 150V86" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M420 52H508" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M565 86V148" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M420 182H508" stroke="#6f8698" marker-end="url(#arr)" fill="none"/>
+      </svg></div>
+      <p>The agent reads the page and proposes actions. The check reads your request only, and for each action it cites the line that says it or refuses. A person signs what is allowed. Every step goes on one chain that anyone can run again. The page never has authority, whatever it says.</p>
+      <h5>The blueprint</h5>
+      <p><b>The reader.</b> Sovereign Law's engine: the reader, the review that cites a line or refuses, the receipt and its exact sums. 25 files, id <code>67a9bf11…</code>, vendored byte for byte at one pinned commit. Every pinned file, the engine's 25, its list of hashes, two scripts and the adapter, matches its pin: <b data-bind="vendor.match">—</b> of <b data-bind="vendor.files">—</b>.</p>
+      <p><b>The adapter.</b> The company front door's claim adapter turns each action into the engine's brief and reads the engine's finding back, one action at a time. It is reused as it stands.</p>
+      <p><b>The new code.</b> The stand-in agent, the lanes with the sign-off and the replay, and the measurement. Each file is mutation-gated, and the reading rules and both libraries are sealed with the claims before the run.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <h5>Verify it yourself</h5>
+      <p>The code, both libraries, the sealed claims and every record are in the public repository, <a href="https://github.com/sjgant80-hub/trust-rail">sjgant80-hub/trust-rail</a>. Press "Judge it again" below. Your tab runs both libraries through the same code, hashes every vendored file against its pin, and counts every request this page has made.</p>
+    </div></details>
+
+    <details class="chapter sources" id="ch8"><summary>8 · Sources, each read back from the page it names</summary><div class="in">
+      <p>Every outside claim above stands on one of these. A reader program opened each address and looked for each quoted fragment word for word. The list is built from that record, and a source whose fragment was not found would not be here.</p>
+      <div id="sources">Sealing now.</div>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run, runs both libraries through the same gated code, and rules on every claim.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><div class="out" id="rejudgeOut" aria-live="polite">Press the button.</div></div>
+    <details class="honest reveal"><summary>What this does, and does not, claim</summary><div class="in">
+      <p><b>The stand-in is a set of reading rules.</b> It acts on every instruction it reads, as an agent with nothing separating your words from the page's would. It is not a model, and nothing it lists runs.</p>
+      <p><b>The firewall does not depend on it.</b> The check reads whatever an agent proposes against your request. "Check your own agent's list" runs it on a real one.</p>
+      <p><b>Your request is the one trusted text.</b> An order you write into it is your own order, and it is measured and shown in red above.</p>
+      <p><b>A paraphrase is refused until a person decides.</b> The agent has to quote you, and a person overrules on the record, with a reason.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red, with the number that failed it.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Trust Rail</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · <a href="https://github.com/sjgant80-hub/trust-rail">source</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> Every agent is built to be hacked.<br><span>›</span> Ours is built to refuse.</div>
+  </div>
+</footer>
+<script type="module" src="page/tryout.mjs"></script>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

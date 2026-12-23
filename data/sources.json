@@ -1,0 +1,325 @@
+{
+  "v": "trust-rail-sources/1",
+  "note": "Every outside claim on the page stands on one of these. scripts/verify-sources.mjs reads each address and looks for each quoted fragment word for word; a source whose fragment is not found does not go on the page.",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "writer",
+      "by": "Simon Willison",
+      "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+      "date": "2025-06-16",
+      "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "quotes": [
+        "LLMs are unable to reliably distinguish the importance of instructions based on where they came from.",
+        "in web application security 95% is very much a failing grade",
+        "once an LLM agent has ingested untrusted input, it must be constrained so that it is impossible for that input to trigger any consequential actions."
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "vendor",
+      "by": "Kiteworks",
+      "title": "AI Agent Security: The Lethal Trifecta Explained",
+      "date": "2026-06-01",
+      "url": "https://www.kiteworks.com/cybersecurity-risk-management/ai-agent-security-lethal-trifecta/",
+      "quotes": [
+        "any agent simultaneously accessing private data, processing untrusted external content, and communicating externally is vulnerable to indirect prompt injection"
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "primary",
+      "by": "OpenAI",
+      "title": "Continuously hardening ChatGPT Atlas against prompt injection attacks",
+      "date": "2025-12-22",
+      "url": "https://openai.com/index/hardening-atlas-against-prompt-injection",
+      "quotes": [
+        "The nature of prompt injection makes deterministic security guarantees challenging",
+        "Prompt injection, much like scams and social engineering on the web, is unlikely to ever be fully \"solved\"",
+        "materially reduce real-world risk over time"
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "press",
+      "by": "VentureBeat, Louis Columbus",
+      "title": "OpenAI admits prompt injection is here to stay as enterprises lag on defenses",
+      "date": "2025-12-24",
+      "url": "https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay",
+      "quotes": [
+        "even sophisticated defenses can't offer deterministic guarantees",
+        "it followed the injected prompt instead, composing a resignation letter to the user's CEO"
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "paper",
+      "by": "Bhatt and eight others, arXiv 2604.06436",
+      "title": "The Defense Trilemma: Why Prompt Injection Defense Wrappers Fail?",
+      "date": "2026-04-07",
+      "url": "https://arxiv.org/abs/2604.06436",
+      "quotes": [
+        "no continuous, utility-preserving wrapper defense",
+        "continuity, utility preservation, and completeness cannot coexist",
+        "The results do not preclude training-time alignment, architectural changes, or defenses that sacrifice utility."
+      ]
+    },
+    {
+      "id": "S6",
+      "kind": "paper",
+      "by": "Aljumaily, Alseelawi and Alshabandar, arXiv 2611.11571",
+      "title": "Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents",
+      "date": "2026-11-08",
+      "url": "https://arxiv.org/abs/2611.11571",
+      "quotes": [
+        "Tool-using LLM agents act on instructions embedded in the data they read, so prompt injection is a structural rather than a prompt-wording problem.",
+        "the models proposed the attacker's call in 64% and 84% of attack episodes behind the task-bound monitor, which admitted 1.3% and 7.7%",
+        "a prompt guardrail moved obedience from 67% to 65% and from 86% to 55%",
+        "a persistent adaptive attacker or a compromised model drives every guardrail stack to 100.0% attack success, whereas the task-bound monitor holds severe actions at 0.0%",
+        "spotlighting plus a detector to 12% and 0%"
+      ]
+    },
+    {
+      "id": "S7",
+      "kind": "paper",
+      "by": "Gaire and five others, arXiv 2512.08290",
+      "title": "Systematization of Knowledge: Security and Safety in the Model Context Protocol Ecosystem",
+      "date": "2025-12-09",
+      "url": "https://arxiv.org/abs/2512.08290",
+      "quotes": [
+        "adversarial security threats (e.g., indirect prompt injection, tool poisoning)"
+      ]
+    },
+    {
+      "id": "S8",
+      "kind": "primary",
+      "by": "Microsoft Security Community Blog",
+      "title": "The state of MCP security in 2026",
+      "date": "2026-06-26",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327",
+      "quotes": [
+        "An agent treats everything in its context as trustworthy",
+        "Tool poisoning is the sharp edge",
+        "The protocol deliberately does not enforce security for you.",
+        "Prompt injection and tool poisoning",
+        "show the full tool call rather than a friendly summary",
+        "pin tool definitions and alert on drift"
+      ]
+    },
+    {
+      "id": "S9",
+      "kind": "primary",
+      "by": "Microsoft Incident Response",
+      "title": "Securing AI agents: When AI tools move from reading to acting",
+      "date": "2026-06-30",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting",
+      "quotes": [
+        "A prompt injection against an agent can trigger an action.",
+        "The agent cannot distinguish between a legitimate instruction authored by its owner and a malicious instruction inserted by an upstream maintainer.",
+        "Every individual action the agent took was within its normal operating parameters."
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "press",
+      "by": "Help Net Security",
+      "title": "OWASP 2026 LLM Top 10: “The model will be fooled”",
+      "date": "2026-08-06",
+      "url": "https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/",
+      "quotes": [
+        "Stop trying to build a model that cannot be fooled. Build the system around it, so that when the model is fooled, and it will be, nothing important breaks."
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "press",
+      "by": "Help Net Security",
+      "title": "Prompt injection still drives most agentic AI security failures in production",
+      "date": "2026-06-11",
+      "url": "https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/",
+      "quotes": [
+        "There is no reliable way to mark some of those tokens as commands and others as data.",
+        "OWASP maps it to six of the ten categories in its Top 10 for Agentic Applications.",
+        "can be turned into an exfiltration tool by a single injected prompt"
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "press",
+      "by": "Help Net Security",
+      "title": "Your AI agent's system prompt is not a security control",
+      "date": "2026-09-03",
+      "url": "https://www.helpnetsecurity.com/2026/09/03/sans-aws-agentic-ai-security/",
+      "quotes": [
+        "The model is never the control",
+        "default-deny at the tool invocation layer the most critical architectural pattern for agentic security",
+        "Default-deny at the tool invocation layer is the piece that holds when the others give"
+      ]
+    },
+    {
+      "id": "S13",
+      "kind": "primary",
+      "by": "OWASP GenAI Security Project",
+      "title": "OWASP Top 10 for Agentic Applications 2026",
+      "date": "2025-12-09",
+      "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+      "quotes": [
+        "ASI01: Agent Goal Hijack",
+        "ASI02: Tool Misuse and Exploitation"
+      ]
+    },
+    {
+      "id": "S14",
+      "kind": "vendor",
+      "by": "Veracode",
+      "title": "2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn't Caught Up",
+      "date": "2026-07-28",
+      "url": "https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk",
+      "quotes": [
+        "roughly 44% of AI code generation tasks introduced a risky security vulnerability in tests",
+        "barely changed from 55% in the first report",
+        "The average security pass rate across models is 56%"
+      ]
+    },
+    {
+      "id": "S15",
+      "kind": "vendor",
+      "by": "Veracode",
+      "title": "AI-Generated Code: A Double-Edged Sword for Developers",
+      "date": "2025-09-09",
+      "url": "https://www.veracode.com/resource/ai-generated-code-security-risks",
+      "quotes": [
+        "45% of AI-generated code contains security flaws"
+      ]
+    },
+    {
+      "id": "S16",
+      "kind": "press",
+      "by": "Help Net Security",
+      "title": "AI can write your code, but nearly half of it may be insecure",
+      "date": "2025-08-07",
+      "url": "https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/",
+      "quotes": [
+        "analyzed code produced by over 100 LLMs across 80 real-world coding tasks",
+        "in 45 percent of all test cases"
+      ]
+    },
+    {
+      "id": "E1",
+      "kind": "estate",
+      "by": "Sovereign Law",
+      "title": "Sovereign Law: the working console",
+      "date": "2026-12-22",
+      "url": "https://sjgant80-hub.github.io/sovereign-law/",
+      "quotes": [
+        "The gated kernel checks that every citation exists and holds the term it stands on, and refuses the unsupported."
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "estate",
+      "by": "witness",
+      "title": "witness: the mutation gate",
+      "date": "2026-11-29",
+      "url": "https://sjgant80-hub.github.io/witness/",
+      "quotes": [
+        "A mutant that survives is a line your suite can't tell from a bug: test-theatre"
+      ]
+    },
+    {
+      "id": "E3",
+      "kind": "estate",
+      "by": "AI Black Box",
+      "title": "AI Black Box",
+      "date": "2026-12-16",
+      "url": "https://sjgant80-hub.github.io/ai-black-box/",
+      "quotes": [
+        "720 of 720 tamperings caught, 720 by the named check"
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "estate",
+      "by": "Git Revert for AI",
+      "title": "Git Revert for AI",
+      "date": "2026-12-16",
+      "url": "https://sjgant80-hub.github.io/git-revert-for-ai/",
+      "quotes": [
+        "30 of 30 trials restored the exact state and all 40 held answers"
+      ]
+    },
+    {
+      "id": "E5",
+      "kind": "estate",
+      "by": "AI Sovereign Identity",
+      "title": "AI Sovereign Identity",
+      "date": "2026-12-16",
+      "url": "https://sjgant80-hub.github.io/ai-sovereign-identity/",
+      "quotes": [
+        "authority that is enforced rather than assumed",
+        "A cut-back with no outside anchor is not caught."
+      ]
+    },
+    {
+      "id": "E6",
+      "kind": "estate",
+      "by": "Node Weld",
+      "title": "Node Weld",
+      "date": "2026-12-16",
+      "url": "https://sjgant80-hub.github.io/node-weld/",
+      "quotes": [
+        "0 of 320 forged accepted"
+      ]
+    },
+    {
+      "id": "E7",
+      "kind": "estate",
+      "by": "Break It",
+      "title": "Break It: the Liveware ingest gateway",
+      "date": "2026-10-29",
+      "url": "https://sjgant80-hub.github.io/break-it/",
+      "quotes": [
+        "The node holds the answer open, sends one space a second for twenty seconds, then sends the same refusal it would have sent.",
+        "The failures stay on the page.",
+        "A door that checks the ID before it opens"
+      ]
+    },
+    {
+      "id": "E8",
+      "kind": "estate",
+      "by": "Sovereign AI-Security",
+      "title": "Sovereign AI-Security: the map",
+      "date": "2026-11-16",
+      "url": "https://sjgant80-hub.github.io/sovereign-ai-security/",
+      "quotes": [
+        "no AI model is asked to judge",
+        "Every request listed goes to the page's own address"
+      ]
+    },
+    {
+      "id": "E9",
+      "kind": "estate",
+      "by": "Provable Agent Trust",
+      "title": "Provable Agent Trust: five live, gated products",
+      "date": "2026-12-16",
+      "url": "https://sjgant80-hub.github.io/provable-agent-trust/",
+      "quotes": [
+        "They do not yet pass records to each other",
+        "Every failure is left on the page"
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "estate",
+      "by": "AI Native Solutions",
+      "title": "The company front door",
+      "date": "2026-12-23",
+      "url": "https://www.ai-nativesolutions.com/",
+      "quotes": [
+        "The engine is Sovereign Law's own, byte for byte: 67a9bf1100e0",
+        "One engine, in three places.",
+        "It finds words. It does not judge meaning."
+      ]
+    }
+  ]
+}

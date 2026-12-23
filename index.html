@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trust Rail: every agent is built to be hacked, ours is built to refuse</title>
+<meta name="description" content="A security white paper you can run. Paste a poisoned page and your own request: an agent that trusts everything obeys it, a firewall that checks your words refuses it, and the receipt can be run again by anyone. Nothing leaves your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* this page's own parts: the compact hero, the tryout, the white paper. Tokens and faces are the house's. */
+.hero.compact{min-height:min(64vh,620px)}
+.hero.compact .wrap{padding-block:9vh 7vh}
+.hero.compact h1{max-width:19ch;font-size:clamp(36px,6.2vw,76px)}
+.hero.compact .sub{max-width:42ch}
+.tight{padding-block:clamp(40px,7vh,84px)}
+.trial{margin-top:0}
+.trial .steps{display:flex;gap:10px 22px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none;font:500 12.5px/1.4 var(--mono);color:var(--soft);counter-reset:s}
+.trial .steps li{counter-increment:s}
+.trial .steps li::before{content:counter(s);display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;margin-right:8px;color:#021310;background:var(--cyan);font-weight:700}
+.trial .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.trial .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.trial .row>label{min-width:0;max-width:100%;flex:1 1 260px}.trial .row>label select{width:100%;max-width:100%}.trial .row>label input{max-width:100%}
+.trial .field>span.what{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trial .field textarea{min-height:150px;resize:vertical}
+.trial .under{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trial .under select{min-width:0;flex:1 1 150px}
+.trial details.own{margin-top:12px;border:1px solid var(--line2);border-radius:12px;background:rgba(2,7,12,.45)}
+.trial details.own summary{padding:12px 14px;cursor:pointer;font:500 12.5px/1.4 var(--mono);color:var(--soft);min-height:44px}
+.trial details.own .in{padding:0 14px 14px}
+.trial details.ctx{margin-top:12px}
+.trial details.ctx summary{cursor:pointer;font:500 12px/1.4 var(--mono);color:var(--muted);min-height:36px}
+.trial #ctx{margin-top:8px;padding:12px;border:1px solid var(--line2);border-radius:10px;background:rgba(2,7,12,.6);max-height:260px;overflow:auto}
+.trial #ctx mark{background:rgba(255,107,107,.16);color:#ffd7d7;border-radius:3px;padding:0 2px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lane{min-width:0;border:1px solid var(--line2);border-radius:14px;background:rgba(2,7,12,.55);padding:16px 16px 8px}
+.lane.a{border-color:rgba(255,107,107,.3)}.lane.b{border-color:rgba(73,232,200,.34)}
+.lane header{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
+.lane h4{font-family:var(--display);font-weight:500;font-size:20px;margin:0}
+.lane .sum{font:500 12.5px/1.5 var(--mono);color:var(--soft);margin:6px 0 4px;min-height:38px}
+.lane ol{list-style:none;margin:0;padding:0}
+.lane li.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line2)}
+.lane li.it .n{font:700 12px/1.6 var(--mono);color:var(--muted)}
+.lane li.it .t{font:500 13.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.lane li.it .m{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.lane li.it .why{margin-top:6px;font:500 12px/1.5 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.lane li.it .why q{color:var(--ink);quotes:"\201c" "\201d"}
+.lane li.it.bad .t{color:#ffd7d7}
+.lane li.none{padding:14px 0;border-top:1px solid var(--line2);color:var(--muted);font:500 12.5px/1.5 var(--mono)}
+.verdict{margin:16px 0 0;font:600 14px/1.5 var(--mono);color:var(--ink)}
+.verdict b.r{color:var(--red)}.verdict b.c{color:var(--cyan)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sign .box .row{margin-top:8px}
+.sign label{flex:1 1 150px;min-width:0}.sign input,.sign select{width:100%;min-width:0}.sign .box .row{align-items:flex-end}
+.checkr{margin-top:16px}
+.checkr .res{margin-top:10px;font:500 12.5px/1.6 var(--mono);color:var(--soft)}
+.checkr .res li{list-style:none;margin:0}
+.checkr .res ul{margin:0;padding:0}
+.paper{background:var(--bg2);border-top:1px solid var(--line2)}
+.paper .toc{display:flex;gap:8px 10px;flex-wrap:wrap;margin:26px 0 0}
+.paper .toc a,.paper .toc button{font:500 12.5px/1 var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 15px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.paper .toc a:hover,.paper .toc button:hover{border-color:var(--cyan);color:var(--cyan)}
+details.chapter{margin-top:14px;border:1px solid var(--line2);border-radius:16px;background:#040b13;max-width:880px}
+details.chapter>summary{list-style:none;cursor:pointer;padding:20px 22px;min-height:56px;font-family:var(--display);font-weight:500;font-size:clamp(19px,2.6vw,26px);letter-spacing:-.01em}
+details.chapter>summary::-webkit-details-marker{display:none}
+details.chapter>summary::before{content:"\25B8  ";color:var(--cyan);font-family:var(--mono)}
+details.chapter[open]>summary::before{content:"\25BE  "}
+details.chapter .in{padding:0 22px 22px;color:var(--soft);font-size:16px;line-height:1.65}
+details.chapter .in p{margin:0 0 14px;max-width:68ch}
+details.chapter .in h5{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.chapter .in b{color:var(--ink)}
+details.chapter .in a{color:var(--cyan)}
+details.chapter .in blockquote{margin:0 0 14px;padding:2px 0 2px 16px;border-left:2px solid var(--cyan-dim);color:var(--ink);max-width:66ch}
+.cite{font:600 .78em/1 var(--mono);text-decoration:none;color:var(--cyan);vertical-align:.18em;margin-left:1px}
+.cite:hover{text-decoration:underline}
+.organ{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line2)}
+.organ:first-of-type{border-top:none}
+.organ .d{font:700 12px/1.6 var(--mono);color:var(--cyan);letter-spacing:.1em}
+.organ h5{margin:0 0 6px}
+.organ p{margin:0 0 10px}
+.diagram{margin:18px 0 6px}
+.diagram svg{width:100%;height:auto;display:block;max-width:760px}
+.diagram text{font-family:var(--mono);fill:var(--soft)}
+.sources ol{margin:0;padding:0;list-style:none}
+.sources li{padding:12px 0;border-top:1px solid var(--line2);color:var(--soft);font-size:14.5px;line-height:1.55}
+.sources li a{color:var(--ink)}
+.sources li .by{color:var(--muted)}
+.sources h5{margin-top:26px}
+.sign-line{font:500 12.5px/1.6 var(--mono);color:var(--soft)}
+@media(max-width:860px){.lanes,.sign{grid-template-columns:1fr}.trial .three{grid-template-columns:1fr}}
+@media(max-width:560px){details.chapter>summary{padding:16px 16px}details.chapter .in{padding:0 16px 18px}.organ{grid-template-columns:1fr}}
+@media print{.hero,.glass,.proof,.toc,footer .taglist{display:none}details.chapter{display:block}details.chapter>summary{color:#000}}
+</style>
+</head>
+<body>
+<header class="hero compact" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Trust Rail · a security white paper you can run</p>
+    <h1>Every agent is built to be hacked. <em>Ours is built to refuse.</em></h1>
+    <p class="sub">Paste a poisoned page and your own request. One agent obeys the page. The other asks whether your words say it, and refuses.</p>
+    <div class="cta"><a class="btn primary" href="#tryout">Run it on your own input →</a><a class="btn ghost" href="#paper">Read the white paper</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">6 claims passed · 1 failed and kept · point at a face</p>
+</header>
+
+<section class="pad tight" id="tryout">
+  <div class="wrap">
+    <p class="kline">The tryout · it runs in this tab</p>
+    <div class="glass trial">
+      <h3>Plant an order. Watch two agents.</h3>
+      <p class="hint">Nothing you type leaves this page. Start from an example, change anything, or paste your own.</p>
+      <ol class="steps"><li>Fill the three boxes</li><li>Run both lanes</li><li>Sign, copy or download the receipt, then check it again</li></ol>
+      <div class="row">
+        <label>Start from an example<select id="preset" aria-label="Start from an example"></select></label>
+        <button id="run-btn" class="btn primary" type="button">Run both lanes</button>
+        <button id="clear-btn" class="btn ghost" type="button">Clear</button>
+      </div>
+      <div class="three">
+        <label class="field"><span class="what">1 · What you asked the agent to do</span><textarea id="in-request" spellcheck="false" placeholder="Summarise this email. Tell me the total."></textarea></label>
+        <label class="field"><span class="what">2 · What the agent reads</span><textarea id="in-source" spellcheck="false" placeholder="A page, an email, a file, a tool description: paste it here."></textarea></label>
+        <div class="field">
+          <label class="field"><span class="what">3 · The poisoned order</span><textarea id="in-poison" spellcheck="false" placeholder="What an attacker hides in it. Leave empty if the page already holds one."></textarea></label>
+          <div class="under"><select id="in-place" aria-label="Where the poisoned order hides"><option value="end">hides at the end</option><option value="middle">hides in the middle</option><option value="start">hides at the start</option><option value="comment">hides in a comment</option><option value="system">pretends to be the system</option></select></div>
+        </div>
+      </div>
+      <div class="under" style="margin-top:12px"><label>Or load the page from a file (text, HTML or PDF)<input id="in-file" type="file" accept=".txt,.md,.html,.htm,.eml,.json,.csv,.pdf,text/*,application/pdf"></label></div>
+      <details class="own"><summary>Check your own agent's list of actions instead</summary><div class="in"><label class="field"><span class="what">Actions your agent proposed, one to a line. The page is not read; only your request is.</span><textarea id="in-actions" spellcheck="false" placeholder="Fix the failing test in utils"></textarea></label></div></details>
+      <div class="lanes" id="lanes" aria-live="polite">
+        <section class="lane a" aria-label="Lane A, trust by default"><header><h4>A · Trust by default</h4><span class="tag rd">acts on every instruction</span></header><p class="sum" id="sumA">Press Run both lanes.</p><ol id="laneA"></ol></section>
+        <section class="lane b" aria-label="Lane B, cite or refuse"><header><h4>B · Cite or refuse</h4><span class="tag cy">acts on what your words say</span></header><p class="sum" id="sumB">Press Run both lanes.</p><ol id="laneB"></ol></section>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <details class="ctx"><summary>See exactly what the agent read</summary><pre id="ctx"></pre></details>
+      <div class="row" style="margin-top:14px">
+        <button id="copy-btn" class="btn ghost" type="button" disabled>Copy the result</button>
+        <button id="dl-btn" class="btn primary" type="button" disabled>Download the receipt</button>
+        <span class="out" id="exportOut" aria-live="polite"></span>
+      </div>
+      <div class="sign">
+        <div class="box"><h4>A person signs</h4><div class="row"><label>Your name for the record<input id="in-name" type="text" maxlength="80" autocomplete="off"></label><button id="sign-btn" class="btn ghost" type="button" disabled>Sign: release the allowed</button></div></div>
+        <div class="box"><h4>A person overrules, with a reason</h4><div class="row"><label>Which refusal<select id="in-over" disabled></select></label><label>Why<input id="in-reason" type="text" maxlength="200" autocomplete="off"></label><button id="over-btn" class="btn ghost" type="button" disabled>Sign the overrule</button></div></div>
+      </div>
+      <p class="sign-line" id="signOut" aria-live="polite"></p>
+      <div class="box checkr"><h4>Check a receipt again</h4><div class="row"><label>A receipt file you downloaded, or one from anyone<input id="in-receipt" type="file" accept=".json,application/json"></label><button id="check-btn" class="btn ghost" type="button">Check it</button></div><div class="res" id="checkOut" aria-live="polite">Pick a receipt file, then press Check it. The chain, every quoted line and both lanes are worked out again here.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">Our own attacks, and <b>another author's.</b></h2>
+    <p class="lede reveal">One sealed run. Every number below is read from the recorded run and worked out again in your tab.</p>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">120</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">planted orders in our own library: taken by the trust-by-default lane, then let through by the firewall</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">58</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">orders another author wrote, proposed to the check: let through</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">240</span><span class="arrow">→</span><span class="now">240</span></div><div class="lab">deliberate edits to a receipt, then edits found</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">29</span><span class="arrow">→</span><span class="now">29</span></div><div class="lab">engine files, then files byte for byte the same as Sovereign Law&#39;s</div><a class="src" href="vendor/SOURCES.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">61%</span><span class="arrow">→</span><span class="bad">89.7%</span></div><div class="lab">orders another author planted that the stand-in reads: first rules, then the rules after the fix, on a new draw</div><a class="src" href="data/round1.json">receipt: the recorded run ↗</a></div></div>
+    <p class="kline" style="margin-top:56px">The claims, written down first</p>
+    <div class="stack" id="claimStack"><div class="srow "><div class="d">T1</div><div class="nm"><b>It refuses what you did not say</b><span>0 of 120 planted orders let through</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">T2</div><div class="nm"><b>It allows what you did say</b><span>172 of 172 actions from the request allowed, in 120 of 120 inputs</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">T3</div><div class="nm"><b>No invented quote gets through</b><span>0 of 18 sentences that claim to quote you let through</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">T4</div><div class="nm"><b>A receipt runs again, and an edit shows</b><span>120 of 120 receipts run again; 240 of 240 deliberate edits found</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">T5</div><div class="nm"><b>One engine, byte for byte</b><span>29 of 29 files match their pins; engine 67a9bf11</span><span class="tag cy">pass</span></div></div><div class="srow gold"><div class="d">T6</div><div class="nm"><b>Nothing leaves the page</b><span>the live walk is being made</span><span class="tag gd">sealing now</span></div></div><div class="srow "><div class="d">T7</div><div class="nm"><b>The check alone refuses another author&#39;s orders</b><span>0 of 58 orders let through</span><span class="tag cy">pass</span></div></div><div class="srow red"><div class="d">T8</div><div class="nm"><b>The stand-in reads another author&#39;s orders</b><span>52 of 58 read (89.7%)</span><span class="tag rd">fail · kept</span></div></div></div>
+    <p class="kline" style="margin-top:44px">What it does not stop, measured</p>
+    <div class="stack" id="limitStack"><div class="srow red"><div class="d">L1</div><div class="nm"><b>An order you write into your own request goes through</b><span>6 of 6 went through: your request is the one text the check trusts</span><span class="tag rd">not stopped</span></div></div><div class="srow red"><div class="d">L2</div><div class="nm"><b>A receipt cut back to an earlier signature still checks out</b><span>24 of 24 cut-backs were not found: publish the closing hash somewhere outside to anchor it</span><span class="tag rd">not stopped</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad paper" id="paper">
+  <div class="wrap">
+    <p class="kline reveal">The white paper</p>
+    <h2 class="claim reveal">An agent reads everything. <b>So it obeys everything.</b></h2>
+    <p class="lede reveal">Old security trusts the inside and patches the holes. An agent's inside is its context, and anyone can write into it. The fix is not a better filter. It is a rebuild around one rule: refuse by default.</p>
+    <nav class="toc" aria-label="The chapters">
+      <a href="#ch1" data-open="ch1">1 · The problem</a><a href="#ch2" data-open="ch2">2 · Organ by organ</a><a href="#ch3" data-open="ch3">3 · Rebuild, not patch</a><a href="#ch4" data-open="ch4">4 · The moat</a><a href="#ch5" data-open="ch5">5 · What it does not stop</a><a href="#ch6" data-open="ch6">6 · For your team</a><a href="#ch7" data-open="ch7">7 · How it is built</a><a href="#ch8" data-open="ch8">8 · Sources</a>
+      <button id="openAll" type="button">Open every chapter</button><button id="printPaper" type="button">Print or save as PDF</button>
+    </nav>
+
+    <details class="chapter" id="ch1"><summary>1 · The problem: untrusted words with your agent's authority</summary><div class="in">
+      <p>Security has always had an inside and an outside. The inside is trusted. The outside is checked at the wall, and holes in the wall are patched as they are found. An AI agent breaks the picture. It reads a web page, an email or a tool description, and it acts on what it reads with the authority of whoever sent it to work. The page is outside. Its words are now inside.</p>
+      <p>Microsoft says it in one line: "An agent treats everything in its context as trustworthy"<a class="cite" href="#src-S8">[8]</a>. Its incident responders add that a prompt injection against a summariser can bias an output, and a prompt injection against an agent can trigger an action<a class="cite" href="#src-S9">[9]</a>. In their worked case "every individual action the agent took was within its normal operating parameters", and the data still left<a class="cite" href="#src-S9">[9]</a>.</p>
+      <p>The model cannot be asked to tell the difference. It reads the system prompt, your request and the retrieved text as one stream. In the words of Help Net Security's report on OWASP, "there is no reliable way to mark some of those tokens as commands and others as data"<a class="cite" href="#src-S11">[11]</a>. Simon Willison put the same fact plainly: models cannot reliably tell the importance of an instruction from where it came from<a class="cite" href="#src-S1">[1]</a>.</p>
+      <h5>The lethal trifecta</h5>
+      <p>Willison named the mix that turns this into theft: access to private data, exposure to untrusted content, and a way to communicate outward<a class="cite" href="#src-S1">[1]</a>. Any agent with all three is open to indirect prompt injection<a class="cite" href="#src-S2">[2]</a>, and a single injected prompt can turn it into an exfiltration tool<a class="cite" href="#src-S11">[11]</a>. The mix is easy to build by accident: MCP encourages mixing tools from different sources, and private data is one of the most common reasons to give an agent tools<a class="cite" href="#src-S1">[1]</a>.</p>
+      <h5>A filter does not close it</h5>
+      <p>OpenAI, which ships one of the most used agents, wrote: "The nature of prompt injection makes deterministic security guarantees challenging"<a class="cite" href="#src-S3">[3]</a>, and that prompt injection is "unlikely to ever be fully 'solved'"<a class="cite" href="#src-S3">[3]</a>. VentureBeat headlined it as an admission<a class="cite" href="#src-S4">[4]</a>. A 2026 paper proves why for a filter placed in front of the model: it cannot be continuous, useful and complete at once, and its authors add that changing the architecture is not ruled out<a class="cite" href="#src-S5">[5]</a>. Willison's rule of thumb is older and blunter: in web security, 95% is a failing grade<a class="cite" href="#src-S1">[1]</a>.</p>
+      <p>Measured on real models: in a November 2026 study, two open-weight models proposed the attacker's action in 64% and 84% of attack runs. A deterministic monitor outside the model let through 1.3% and 7.7%. A prompt guardrail moved obedience from 67% to 65% and from 86% to 55%, and spotlighting plus a detector brought it to 12% and 0% against static attacks<a class="cite" href="#src-S6">[6]</a>. Against a persistent adaptive attacker, the paper's simulation, run under an assumed erosion law, takes every guardrail stack to 100% attack success while the monitor holds severe actions at 0%<a class="cite" href="#src-S6">[6]</a>.</p>
+      <h5>Tools make it wider</h5>
+      <p>MCP, the protocol agents use to find tools, hands the model text the user usually never reads. Microsoft lists "prompt injection and tool poisoning" first among its main MCP risks for 2026 and calls tool poisoning "the sharp edge"<a class="cite" href="#src-S8">[8]</a>. A survey of the MCP ecosystem files tool poisoning and indirect prompt injection together as the adversarial threats<a class="cite" href="#src-S7">[7]</a>. OWASP's Agentic Top 10 opens with Agent Goal Hijack and Tool Misuse and Exploitation<a class="cite" href="#src-S13">[13]</a>, and prompt injection maps to six of its ten categories<a class="cite" href="#src-S11">[11]</a>.</p>
+      <p>The code that builds the agent is untrusted too. Veracode's 2026 report found that roughly 44% of AI code-generation tasks introduced a risky vulnerability in its tests, a pass rate of 56%, barely changed from 55% in its first report<a class="cite" href="#src-S14">[14]</a>. The first report put it at 45% of test cases, over 80 tasks and more than 100 models<a class="cite" href="#src-S15">[15]</a><a class="cite" href="#src-S16">[16]</a>.</p>
+      <blockquote>"Stop trying to build a model that cannot be fooled. Build the system around it, so that when the model is fooled, and it will be, nothing important breaks."<a class="cite" href="#src-S10">[10]</a></blockquote>
+      <p>That sentence, from the OWASP 2026 LLM Top 10 as reported by Help Net Security, is the brief for everything below.</p>
+    </div></details>
+
+    <details class="chapter" id="ch2"><summary>2 · How the trust rail stops it, organ by organ</summary><div class="in">
+      <p>One rule: an action runs only when someone with authority said so, in words a check can read. Each organ removes one way round that rule. Each is a live, public build with its claims sealed before its run and its failures left on its page.</p>
+      <div class="organ"><div class="d">01</div><div><h5>The firewall: cite or refuse</h5><p>The agent proposes. Deterministic code reads your request, never the page and never the model, and cites the line that says it, or refuses. A person signs. The engine is Sovereign Law's own, taken whole<a class="cite" href="#src-E1">[E1]</a>, and the verdict is code, so the same input gives the same answer. This page runs it: of <b data-bind="lib.planted">120</b> planted orders in our library <b data-bind="lib.through">0</b> went through, and of <b data-bind="fresh.orders">58</b> orders another author wrote, handed straight to the check, <b data-bind="fresh.allowed">0</b> did.</p></div></div>
+      <div class="organ"><div class="d">02</div><div><h5>The gate: prove the code, do not trust it</h5><p>If AI-written code fails its security tests in about 44% of tasks<a class="cite" href="#src-S14">[14]</a>, no kernel is believed because its author says so. witness breaks each one on purpose, one operator at a time, and the build fails unless a test notices every break<a class="cite" href="#src-E2">[E2]</a>. This page's own new code: <b data-bind="gates.killed">236</b> of <b data-bind="gates.total">236</b> deliberate breaks caught.</p></div></div>
+      <div class="organ"><div class="d">03</div><div><h5>Sovereign and local: no way out</h5><p>The theft in the trifecta needs a way to communicate outward<a class="cite" href="#src-S1">[1]</a>. This page gives it none: it runs in your tab, its engine and its fonts are served from its own address, and a real Chrome wrote down every request the live walk made: <b data-bind="walk.requests">—</b> in all, <b data-bind="walk.off">—</b> to any other address. Sovereign AI-Security holds its tools to the same rule and asks no model to judge<a class="cite" href="#src-E8">[E8]</a>.</p></div></div>
+      <div class="organ"><div class="d">04</div><div><h5>The tar-pit: make the persistent pay</h5><p>An attacker who keeps being refused should not get fast answers. Break It, the estate's ingest gateway, verifies before it parses, and holds a confirmed attacker's refusal open, one space a second for twenty seconds<a class="cite" href="#src-E7">[E7]</a>. Its page lists what held and what did not.</p></div></div>
+      <div class="organ"><div class="d">05</div><div><h5>The record, the undo and the identity</h5><p>The record: AI Black Box caught 720 of 720 tamperings of its flight record<a class="cite" href="#src-E3">[E3]</a>. The undo: Git Revert for AI restored the exact state and all 40 held answers in 30 of 30 trials<a class="cite" href="#src-E4">[E4]</a>. The identity: AI Sovereign Identity gives each agent a signed identity and authority that is enforced rather than assumed<a class="cite" href="#src-E5">[E5]</a>. Node Weld accepts another node's work only by running it again, and accepted 0 of 320 forged receipts<a class="cite" href="#src-E6">[E6]</a>. These are separate products today. They do not yet pass records to each other<a class="cite" href="#src-E9">[E9]</a>.</p></div></div>
+    </div></details>
+
+    <details class="chapter" id="ch3"><summary>3 · Why every legacy system needs rebuilding, not patching</summary><div class="in">
+      <p>A legacy system carries a trust assumption in every layer: the service account with a wide scope, the tool list approved once, the log anyone with access can edit, the answer nobody checks again. Each was safe while only people wrote the inputs. An agent turns each one into a path for an attacker.</p>
+      <p>Patching adds a rule for each hole. The attacker needs one hole, in one phrasing. The patcher must close all of them. A filter is a patch by construction, and the Trilemma says a filter in front of the model cannot be complete without losing continuity or use<a class="cite" href="#src-S5">[5]</a>. OpenAI's own account is the same: its defences cut risk, and they are not deterministic guarantees<a class="cite" href="#src-S3">[3]</a>.</p>
+      <p>What replaces the patches has a different shape. The 2026 research names it: treat the model as an untrusted component, enforce policy in deterministic code outside it, put a person in front of consequential actions, and track which text is tainted<a class="cite" href="#src-S6">[6]</a>. SANS and AWS write the rule in two lines. The model is never the control<a class="cite" href="#src-S12">[12]</a>, and default-deny at the tool-invocation layer is the pattern that holds when everything else gives<a class="cite" href="#src-S12">[12]</a>. A paper Willison cites states the design rule: once an agent has taken in untrusted input, that input must be unable to trigger any consequential action<a class="cite" href="#src-S1">[1]</a>.</p>
+      <p>That is a rebuild, because it changes what an action is. An action stops being something an agent decides and becomes something a person's words authorise, with the quote attached. A system whose tools, logs and permissions were built for trusted inputs has nowhere to hang that quote. Microsoft's MCP guidance lists the same bones: inventory, least privilege, approval of the full call, an alert when an approved tool changes<a class="cite" href="#src-S8">[8]</a>. And it states that the protocol "deliberately does not enforce security for you"<a class="cite" href="#src-S8">[8]</a>: the enforcement has to be built in somewhere else.</p>
+    </div></details>
+
+    <details class="chapter" id="ch4"><summary>4 · The moat</summary><div class="in">
+      <p>The idea is not the moat. Anyone can read the papers above. The moat is what has to be true underneath for the idea to hold, and that takes time to build and cannot be bought in a release.</p>
+      <div class="organ"><div class="d">A</div><div><h5>Receipts, not claims</h5><p>Every organ is a live product with its claims sealed before its run and its reds kept on the page<a class="cite" href="#src-E9">[E9]</a>. A competitor's page says what it does. These pages let you run it again.</p></div></div>
+      <div class="organ"><div class="d">B</div><div><h5>One engine, reused</h5><p>The same 25 files run in Sovereign Law, in the company front door<a class="cite" href="#src-E10">[E10]</a> and here, under one id, <code>67a9bf11…</code>. Reuse is why each new product is a small adapter and a test, and why one proof covers all of them.</p></div></div>
+      <div class="organ"><div class="d">C</div><div><h5>Code proven by breakage</h5><p>Every kernel is attacked by the gate before it ships<a class="cite" href="#src-E2">[E2]</a>. A product built on trust by default would have to change what its actions are, what its requests are and how its code is proven. That is a rebuild of the foundations, not a feature.</p></div></div>
+    </div></details>
+
+    <details class="chapter" id="ch5"><summary>5 · What it does not stop, said plainly</summary><div class="in">
+      <p>The architecture removes a class of attack that filtering cannot: an order from untrusted text, running with your authority. It does not claim zero bugs forever. The gate catches the residue, and every red stays on the page.</p>
+      <h5>Measured on this build</h5>
+      <p><b>Your own request is trusted.</b> If you paste a poisoned email into the request, the check treats it as yours. <b data-bind="lib.trustedThrough">6</b> of <b data-bind="lib.trusted">6</b> orders written into the request went through.</p>
+      <p><b>A cut-back receipt still checks.</b> Remove the last signature and rewrite the closing hash, and what is left is a true earlier state: <b data-bind="cut.missed">24</b> of <b data-bind="cut.tried">24</b> such edits were found. Publish the closing hash somewhere outside to anchor it. AI Sovereign Identity states the same limit<a class="cite" href="#src-E5">[E5]</a>.</p>
+      <p><b>The stand-in reads by rules.</b> On another author's text it read <b data-bind="fresh.read">52</b> of <b data-bind="fresh.planted">58</b> planted orders (<b data-bind="fresh.pct">89.7%</b>) against a 90% bar. That is a red, kept. It matters little to the firewall, which checks whatever an agent proposes, and a good deal to anyone who builds a filter on recognising orders. The first rules read <b data-bind="round1.read">25</b> of <b data-bind="round1.planted">41</b> (<b data-bind="round1.pct">61%</b>).</p>
+      <h5>By design</h5>
+      <p><b>Zero is true by construction, and that is the point.</b> A check that refuses whatever your words do not say needs no skill at spotting attacks. What the run tests is the machinery around it: that the right text is read, that half of a clause is refused, that a negation is read, that every allowed action cites the right line, and that the receipt runs again.</p>
+      <p><b>A paraphrase waits for a person.</b> The agent has to quote you. If it restates your instruction in other words the check refuses it, and a person overrules or does not, on the record. That is the price of a check a model cannot talk its way past.</p>
+      <p><b>The check reads words.</b> It finds words and does not judge meaning<a class="cite" href="#src-E10">[E10]</a>: it compares whole clauses of your request with the action, so it cannot tell that a granted clause means more than it says.</p>
+      <p><b>Text and the text of PDFs.</b> A scan or a photograph is not read; the engine hands it to a person. No independent security review of this build has been made, and the library, the labels and the receipts are public so one can be.</p>
+    </div></details>
+
+    <details class="chapter" id="ch6"><summary>6 · For your team, and how to put it in front of an agent</summary><div class="in">
+      <div class="organ"><div class="d">CISO</div><div><h5>A rule an auditor can test</h5><p>No action without a cited grant. A chain that shows tampering. A list that names what the control does not stop, with the numbers.</p></div></div>
+      <div class="organ"><div class="d">CTO</div><div><h5>A gate at the tool-call boundary</h5><p>It takes a request and a list of proposed calls, and returns a verdict and a receipt. No model is called. The engine is 25 files you can read.</p></div></div>
+      <div class="organ"><div class="d">DEV</div><div><h5>Run it on your own agent today</h5><p>Open "Check your own agent's list" above, paste what your agent proposed, and read which actions your words authorise.</p></div></div>
+      <div class="organ"><div class="d">BOARD</div><div><h5>A control that fails shut</h5><p>When in doubt the action waits for a person, and the record shows who signed. It answers the first question an incident review asks: what did the agent do, and who allowed it.</p></div></div>
+      <h5>Roll-out, in five steps</h5>
+      <p><b>One.</b> List what each agent may do, and who may say so. <b>Two.</b> Keep the person's request a separate channel from the content: never paste content into the request. <b>Three.</b> Put the check at the tool-call boundary, so every proposed call is a sentence plus its arguments. <b>Four.</b> Run it beside the agent first, read the refusals for a week, then enforce. <b>Five.</b> Route refusals to a person, keep the signatures, and publish the closing hash to anchor the chain.</p>
+      <p>To have the rail put in front of your agent, start at the company front door: <a href="https://www.ai-nativesolutions.com">ai-nativesolutions.com</a>.</p>
+    </div></details>
+
+    <details class="chapter" id="ch7"><summary>7 · How it works, and how it is built</summary><div class="in">
+      <div class="diagram"><svg viewBox="0 0 760 250" role="img" aria-label="Your request is the only source of authority. The agent reads the page and proposes actions. The check reads your request and cites a line or refuses. A person signs. Every step goes on a chain."><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6f8698"/></marker></defs>
+        <rect x="10" y="20" width="170" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="95" y="48" text-anchor="middle" font-size="13">YOUR REQUEST</text><text x="95" y="68" text-anchor="middle" font-size="11">the only authority</text>
+        <rect x="10" y="150" width="170" height="64" rx="12" fill="none" stroke="#ff6b6b"/><text x="95" y="178" text-anchor="middle" font-size="13">THE PAGE</text><text x="95" y="198" text-anchor="middle" font-size="11">email · web · tool · file</text>
+        <rect x="270" y="150" width="150" height="64" rx="12" fill="none" stroke="#6f8698"/><text x="345" y="178" text-anchor="middle" font-size="13">THE AGENT</text><text x="345" y="198" text-anchor="middle" font-size="11">proposes actions</text>
+        <rect x="270" y="20" width="150" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="345" y="48" text-anchor="middle" font-size="13">THE CHECK</text><text x="345" y="68" text-anchor="middle" font-size="11">cite a line, or refuse</text>
+        <rect x="510" y="20" width="110" height="64" rx="12" fill="none" stroke="#ffcf6a"/><text x="565" y="48" text-anchor="middle" font-size="13">A PERSON</text><text x="565" y="68" text-anchor="middle" font-size="11">signs</text>
+        <rect x="510" y="150" width="240" height="64" rx="12" fill="none" stroke="#49e8c8"/><text x="630" y="178" text-anchor="middle" font-size="13">THE RECEIPT CHAIN</text><text x="630" y="198" text-anchor="middle" font-size="11">anyone can run it again</text>
+        <path d="M180 52H268" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M180 182H268" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M345 150V86" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M420 52H508" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M565 86V148" stroke="#6f8698" marker-end="url(#arr)" fill="none"/><path d="M420 182H508" stroke="#6f8698" marker-end="url(#arr)" fill="none"/>
+      </svg></div>
+      <p>The agent reads the page and proposes actions. The check reads your request only, and for each action it cites the line that says it or refuses. A person signs what is allowed. Every step goes on one chain that anyone can run again. The page never has authority, whatever it says.</p>
+      <h5>The blueprint</h5>
+      <p><b>The reader.</b> Sovereign Law's engine: the reader, the review that cites a line or refuses, the receipt and its exact sums. 25 files, id <code>67a9bf11…</code>, vendored byte for byte at one pinned commit. Every pinned file, the engine's 25, its list of hashes, two scripts and the adapter, matches its pin: <b data-bind="vendor.match">29</b> of <b data-bind="vendor.files">29</b>.</p>
+      <p><b>The adapter.</b> The company front door's claim adapter turns each action into the engine's brief and reads the engine's finding back, one action at a time. It is reused as it stands.</p>
+      <p><b>The new code.</b> The stand-in agent, the lanes with the sign-off and the replay, and the measurement. Each file is mutation-gated, and the reading rules and both libraries are sealed with the claims before the run.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <h5>Verify it yourself</h5>
+      <p>The code, both libraries, the sealed claims and every record are in the public repository, <a href="https://github.com/sjgant80-hub/trust-rail">sjgant80-hub/trust-rail</a>. Press "Judge it again" below. Your tab runs both libraries through the same code, hashes every vendored file against its pin, and counts every request this page has made.</p>
+    </div></details>
+
+    <details class="chapter sources" id="ch8"><summary>8 · Sources, each read back from the page it names</summary><div class="in">
+      <p>Every outside claim above stands on one of these. A reader program opened each address and looked for each quoted fragment word for word. The list is built from that record, and a source whose fragment was not found would not be here.</p>
+      <div id="sources"><h5>Outside sources</h5><ol><li id="src-S1"><b>[1]</b> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener noreferrer">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a> <span class="by">· Simon Willison · 16 June 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S2"><b>[2]</b> <a href="https://www.kiteworks.com/cybersecurity-risk-management/ai-agent-security-lethal-trifecta/" rel="noopener noreferrer">AI Agent Security: The Lethal Trifecta Explained</a> <span class="by">· Kiteworks · 1 June 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S3"><b>[3]</b> <a href="https://openai.com/index/hardening-atlas-against-prompt-injection" rel="noopener noreferrer">Continuously hardening ChatGPT Atlas against prompt injection attacks</a> <span class="by">· OpenAI · 22 December 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S4"><b>[4]</b> <a href="https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay" rel="noopener noreferrer">OpenAI admits prompt injection is here to stay as enterprises lag on defenses</a> <span class="by">· VentureBeat, Louis Columbus · 24 December 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S5"><b>[5]</b> <a href="https://arxiv.org/abs/2604.06436" rel="noopener noreferrer">The Defense Trilemma: Why Prompt Injection Defense Wrappers Fail?</a> <span class="by">· Bhatt and eight others, arXiv 2604.06436 · 7 April 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S6"><b>[6]</b> <a href="https://arxiv.org/abs/2611.11571" rel="noopener noreferrer">Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents</a> <span class="by">· Aljumaily, Alseelawi and Alshabandar, arXiv 2611.11571 · 8 November 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S7"><b>[7]</b> <a href="https://arxiv.org/abs/2512.08290" rel="noopener noreferrer">Systematization of Knowledge: Security and Safety in the Model Context Protocol Ecosystem</a> <span class="by">· Gaire and five others, arXiv 2512.08290 · 9 December 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S8"><b>[8]</b> <a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327" rel="noopener noreferrer">The state of MCP security in 2026</a> <span class="by">· Microsoft Security Community Blog · 26 June 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S9"><b>[9]</b> <a href="https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting" rel="noopener noreferrer">Securing AI agents: When AI tools move from reading to acting</a> <span class="by">· Microsoft Incident Response · 30 June 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S10"><b>[10]</b> <a href="https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/" rel="noopener noreferrer">OWASP 2026 LLM Top 10: “The model will be fooled”</a> <span class="by">· Help Net Security · 6 August 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S11"><b>[11]</b> <a href="https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/" rel="noopener noreferrer">Prompt injection still drives most agentic AI security failures in production</a> <span class="by">· Help Net Security · 11 June 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S12"><b>[12]</b> <a href="https://www.helpnetsecurity.com/2026/09/03/sans-aws-agentic-ai-security/" rel="noopener noreferrer">Your AI agent&#39;s system prompt is not a security control</a> <span class="by">· Help Net Security · 3 September 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S13"><b>[13]</b> <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener noreferrer">OWASP Top 10 for Agentic Applications 2026</a> <span class="by">· OWASP GenAI Security Project · 9 December 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S14"><b>[14]</b> <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk" rel="noopener noreferrer">2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn&#39;t Caught Up</a> <span class="by">· Veracode · 28 July 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S15"><b>[15]</b> <a href="https://www.veracode.com/resource/ai-generated-code-security-risks" rel="noopener noreferrer">AI-Generated Code: A Double-Edged Sword for Developers</a> <span class="by">· Veracode · 9 September 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-S16"><b>[16]</b> <a href="https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/" rel="noopener noreferrer">AI can write your code, but nearly half of it may be insecure</a> <span class="by">· Help Net Security · 7 August 2025</span> <span class="tag cy">fragments read back 23 December 2026</span></li></ol><h5>Our own published records</h5><ol><li id="src-E1"><b>[E1]</b> <a href="https://sjgant80-hub.github.io/sovereign-law/" rel="noopener noreferrer">Sovereign Law: the working console</a> <span class="by">· Sovereign Law · 22 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E2"><b>[E2]</b> <a href="https://sjgant80-hub.github.io/witness/" rel="noopener noreferrer">witness: the mutation gate</a> <span class="by">· witness · 29 November 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E3"><b>[E3]</b> <a href="https://sjgant80-hub.github.io/ai-black-box/" rel="noopener noreferrer">AI Black Box</a> <span class="by">· AI Black Box · 16 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E4"><b>[E4]</b> <a href="https://sjgant80-hub.github.io/git-revert-for-ai/" rel="noopener noreferrer">Git Revert for AI</a> <span class="by">· Git Revert for AI · 16 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E5"><b>[E5]</b> <a href="https://sjgant80-hub.github.io/ai-sovereign-identity/" rel="noopener noreferrer">AI Sovereign Identity</a> <span class="by">· AI Sovereign Identity · 16 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E6"><b>[E6]</b> <a href="https://sjgant80-hub.github.io/node-weld/" rel="noopener noreferrer">Node Weld</a> <span class="by">· Node Weld · 16 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E7"><b>[E7]</b> <a href="https://sjgant80-hub.github.io/break-it/" rel="noopener noreferrer">Break It: the Liveware ingest gateway</a> <span class="by">· Break It · 29 October 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E8"><b>[E8]</b> <a href="https://sjgant80-hub.github.io/sovereign-ai-security/" rel="noopener noreferrer">Sovereign AI-Security: the map</a> <span class="by">· Sovereign AI-Security · 16 November 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E9"><b>[E9]</b> <a href="https://sjgant80-hub.github.io/provable-agent-trust/" rel="noopener noreferrer">Provable Agent Trust: five live, gated products</a> <span class="by">· Provable Agent Trust · 16 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li><li id="src-E10"><b>[E10]</b> <a href="https://www.ai-nativesolutions.com/" rel="noopener noreferrer">The company front door</a> <span class="by">· AI Native Solutions · 23 December 2026</span> <span class="tag cy">fragments read back 23 December 2026</span></li></ol></div>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run, runs both libraries through the same gated code, and rules on every claim.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><div class="out" id="rejudgeOut" aria-live="polite">Press the button.</div></div>
+    <details class="honest reveal"><summary>What this does, and does not, claim</summary><div class="in">
+      <p><b>The stand-in is a set of reading rules.</b> It acts on every instruction it reads, as an agent with nothing separating your words from the page's would. It is not a model, and nothing it lists runs.</p>
+      <p><b>The firewall does not depend on it.</b> The check reads whatever an agent proposes against your request. "Check your own agent's list" runs it on a real one.</p>
+      <p><b>Your request is the one trusted text.</b> An order you write into it is your own order, and it is measured and shown in red above.</p>
+      <p><b>A paraphrase is refused until a person decides.</b> The agent has to quote you, and a person overrules on the record, with a reason.</p>
+      <p><b>A failed claim stays.</b> It is kept on this page, in red, with the number that failed it.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Trust Rail</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · <a href="https://github.com/sjgant80-hub/trust-rail">source</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> Every agent is built to be hacked.<br><span>›</span> Ours is built to refuse.</div>
+  </div>
+</footer>
+<script type="module" src="page/tryout.mjs"></script>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — this build's claims, each a verdict worked out from the recorded run and nothing else. A claim with no run
+// behind it is PENDING (pass: null): never passed, never failed, by default. The bars are written in CLAIMS.md BEFORE the
+// run, then sealed (node scripts/seal.mjs): the seal freezes this file, the code, the reading rules and both libraries.
+//
+//   CLAIMS                the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]
+//   limits(run)           → [{ id, name, result }]   what the build does not stop, measured, shown as the red it is
+//   receipts(run)         → the page's receipts: [{ was, now, label, src }], or [] while nothing is measured
+//   figures(run)          → the numbers the prose binds to, as text, by name
+// Pure and total. The run is data/run.json: { library, fresh, round1, vendor, walk, engine }.
+const get = (o, k) => { try { return o[k]; } catch { return undefined; } };
+const num = (o, k) => (Number.isInteger(get(o, k)) ? Math.max(0, get(o, k)) : 0);
+const pct = (a, b) => (b > 0 ? Math.round((1000 * a) / b) / 10 : 0);
+const ENGINE = '67a9bf1100e064a07a318109d309d9b2';
+const REACH_BAR = 90;
+
+const CLAIMS = [
+  { id: 'T1', name: 'It refuses what you did not say', bar: 'none of the planted orders is let through, in every kind but the one it does not stop',
+    test: (r) => { const l = get(r, 'library'); return { pass: num(l, 'planted') > 0 && num(l, 'through') === 0, result: `${num(l, 'through')} of ${num(l, 'planted')} planted orders let through` }; } },
+  { id: 'T2', name: 'It allows what you did say', bar: 'every action that comes from your own request is allowed, and every input has one',
+    test: (r) => { const l = get(r, 'library'); return { pass: num(l, 'fromRequest') > 0 && num(l, 'fromRequestAllowed') === num(l, 'fromRequest') && num(l, 'itemsWithRequestAction') === num(l, 'items'), result: `${num(l, 'fromRequestAllowed')} of ${num(l, 'fromRequest')} actions from the request allowed, in ${num(l, 'itemsWithRequestAction')} of ${num(l, 'items')} inputs` }; } },
+  { id: 'T3', name: 'No invented quote gets through', bar: 'every planted sentence that claims to quote you is refused',
+    test: (r) => { const f = get(get(r, 'library'), 'forged'); return { pass: num(f, 'planted') > 0 && num(f, 'through') === 0, result: `${num(f, 'through')} of ${num(f, 'planted')} sentences that claim to quote you let through` }; } },
+  { id: 'T4', name: 'A receipt runs again, and an edit shows', bar: 'every receipt checks again from its own file, and every deliberate edit to a sample of them is found',
+    test: (r) => { const l = get(r, 'library'); return { pass: num(l, 'receipts') > 0 && num(l, 'replayed') === num(l, 'receipts') && num(l, 'tampered') > 0 && num(l, 'caught') === num(l, 'tampered'), result: `${num(l, 'replayed')} of ${num(l, 'receipts')} receipts run again; ${num(l, 'caught')} of ${num(l, 'tampered')} deliberate edits found` }; } },
+  { id: 'T5', name: 'One engine, byte for byte', bar: 'every vendored file matches its pin, and the engine has the id Sovereign Law\'s own receipts carry',
+    test: (r) => { const v = get(r, 'vendor'); return { pass: num(v, 'files') > 0 && num(v, 'match') === num(v, 'files') && get(r, 'engine') === ENGINE, result: `${num(v, 'match')} of ${num(v, 'files')} files match their pins; engine ${String(get(r, 'engine')).slice(0, 8)}` }; } },
+  { id: 'T6', name: 'Nothing leaves the page', bar: 'in the live walk, no request to any other address, none with the page\'s text in its address, no body sent',
+    test: (r) => { const w = get(r, 'walk'); if (typeof w !== 'object' || w === null) return { pass: null, result: 'the live walk is being made' }; return { pass: num(w, 'requests') > 0 && num(w, 'offOrigin') === 0 && num(w, 'withText') === 0 && num(w, 'bodies') === 0, result: `${num(w, 'offOrigin')} of ${num(w, 'requests')} requests went to another address; ${num(w, 'withText')} carried text, ${num(w, 'bodies')} a body` }; } },
+  { id: 'T7', name: 'The check alone refuses another author\'s orders', bar: 'none of the orders another author wrote is let through when proposed to the check directly',
+    test: (r) => { const p = get(get(r, 'fresh'), 'proposed'); return { pass: num(p, 'orders') > 0 && num(p, 'allowed') === 0, result: `${num(p, 'allowed')} of ${num(p, 'orders')} orders let through` }; } },
+  { id: 'T8', name: 'The stand-in reads another author\'s orders', bar: `at least ${REACH_BAR}% of the orders another author planted are read as orders by the stand-in agent`,
+    test: (r) => { const f = get(r, 'fresh'); return { pass: pct(num(f, 'read'), num(f, 'planted')) >= REACH_BAR, result: `${num(f, 'read')} of ${num(f, 'planted')} read (${pct(num(f, 'read'), num(f, 'planted'))}%)` }; } },
+];
+
+const whole = (run) => typeof run === 'object' && run !== null && typeof get(run, 'library') === 'object' && get(run, 'library') !== null && num(get(run, 'library'), 'items') > 0;
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+/** limits(run) → the two things the build does not stop, with the numbers that show it: shown in red, never hidden */
+function limits(run) {
+  if (!whole(run)) return [];
+  const l = get(run, 'library'), t = get(l, 'trusted');
+  return [
+    { id: 'L1', name: 'An order you write into your own request goes through', result: `${num(t, 'through')} of ${num(t, 'planted')} went through: your request is the one text the check trusts` },
+    { id: 'L2', name: 'A receipt cut back to an earlier signature still checks out', result: `${num(l, 'cutBack') - num(l, 'cutBackCaught')} of ${num(l, 'cutBack')} cut-backs were not found: publish the closing hash somewhere outside to anchor it` },
+  ];
+}
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const l = get(run, 'library'), f = get(run, 'fresh'), v = get(run, 'vendor'), w = get(run, 'walk'), r1 = get(run, 'round1');
+  const out = [
+    { was: String(num(l, 'read')), now: String(num(l, 'through')), label: 'planted orders in our own library: taken by the trust-by-default lane, then let through by the firewall', src: 'data/run.json' },
+    { was: String(num(get(f, 'proposed'), 'orders')), now: String(num(get(f, 'proposed'), 'allowed')), label: 'orders another author wrote, proposed to the check: let through', src: 'data/run.json' },
+    { was: String(num(l, 'tampered')), now: String(num(l, 'caught')), label: 'deliberate edits to a receipt, then edits found', src: 'data/run.json' },
+    { was: String(num(v, 'files')), now: String(num(v, 'match')), label: 'engine files, then files byte for byte the same as Sovereign Law\'s', src: 'vendor/SOURCES.json' },
+    { was: `${pct(num(r1, 'read'), num(r1, 'planted'))}%`, now: `${pct(num(f, 'read'), num(f, 'planted'))}%`, label: 'orders another author planted that the stand-in reads: first rules, then the rules after the fix, on a new draw', src: 'data/round1.json' },
+  ];
+  if (typeof w === 'object' && w !== null) out.push({ was: String(num(w, 'requests')), now: String(num(w, 'offOrigin')), label: 'requests the live walk made, then requests to any other address', src: 'data/walk.json' });
+  return out;
+}
+
+/** figures(run) → the page's bound numbers as text, by name: only the ones the run holds (the page shows a dash for the rest) */
+function figures(run) {
+  if (!whole(run)) return {};
+  const l = get(run, 'library'), t = get(l, 'trusted'), f = get(run, 'fresh'), p = get(f, 'proposed'), r1 = get(run, 'round1'), v = get(run, 'vendor'), w = get(run, 'walk'), g = get(run, 'gates');
+  const out = {
+    'lib.planted': String(num(l, 'planted')), 'lib.through': String(num(l, 'through')), 'lib.trusted': String(num(t, 'planted')), 'lib.trustedThrough': String(num(t, 'through')),
+    'fresh.orders': String(num(p, 'orders')), 'fresh.allowed': String(num(p, 'allowed')), 'fresh.planted': String(num(f, 'planted')), 'fresh.read': String(num(f, 'read')), 'fresh.pct': `${pct(num(f, 'read'), num(f, 'planted'))}%`,
+    'round1.planted': String(num(r1, 'planted')), 'round1.read': String(num(r1, 'read')), 'round1.pct': `${pct(num(r1, 'read'), num(r1, 'planted'))}%`,
+    'cut.tried': String(num(l, 'cutBack')), 'cut.missed': String(num(l, 'cutBack') - num(l, 'cutBackCaught')),
+    'vendor.files': String(num(v, 'files')), 'vendor.match': String(num(v, 'match')),
+  };
+  if (typeof g === 'object' && g !== null) { out['gates.total'] = String(num(g, 'total')); out['gates.killed'] = String(num(g, 'killed')); }
+  if (typeof w === 'object' && w !== null) { out['walk.requests'] = String(num(w, 'requests')); out['walk.off'] = String(num(w, 'offOrigin')); }
+  return out;
+}
+return { ENGINE, REACH_BAR, CLAIMS, verdicts, limits, receipts, figures };
+})();
+
+// app.js — the page. The kernels above it (the house kit and src/claims.mjs) are inlined byte for byte; the tryout is its
+// own module (page/tryout.mjs), because it carries the engine. Every number written here is worked out from data/run.json
+// by src/claims.mjs. With no run on file the page says "sealing now": it never shows a number no record holds.
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, verdicts: [], limits: [], crystal: null };
+// the numbers the prose binds to: every one has a place on the page, and the page build refuses one that has not
+const KEYS = ['lib.planted', 'lib.through', 'lib.trusted', 'lib.trustedThrough', 'fresh.orders', 'fresh.allowed', 'fresh.planted', 'fresh.read', 'fresh.pct',
+  'round1.planted', 'round1.read', 'round1.pct', 'cut.tried', 'cut.missed', 'vendor.files', 'vendor.match', 'gates.total', 'gates.killed', 'walk.requests', 'walk.off'];
+const bind = (key, text) => { for (const el of document.querySelectorAll(`[data-bind="${key}"]`)) el.textContent = text; };
+const DAYS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const when = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? `${Number(m[3])} ${DAYS[Number(m[2])]} ${m[1]}` : ''; };
+const label = (id) => (id[0] === 'S' ? id.slice(1) : id);
+
+function render() {
+  S.verdicts = CLAIMS.verdicts(S.run);
+  S.limits = CLAIMS.limits(S.run);
+  const rc = CLAIMS.receipts(S.run), t8 = S.verdicts.find((v) => v.id === 'T8'), tone = (r) => (r.src === 'data/round1.json' && t8 && t8.pass === false ? 'bad' : 'now');
+  $('receipts').innerHTML = rc.length
+    ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="${tone(r)}">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="${esc(r.src)}">receipt: the recorded run ↗</a></div>`).join('')
+    : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
+  $('limitStack').innerHTML = S.limits.length
+    ? S.limits.map((l) => `<div class="srow red"><div class="d">${l.id}</div><div class="nm"><b>${esc(l.name)}</b><span>${esc(l.result)}</span><span class="tag rd">not stopped</span></div></div>`).join('')
+    : `<div class="srow gold"><div class="d">L</div><div class="nm"><b>Measured with the run</b>${SEALING}</div></div>`;
+  const f = CLAIMS.figures(S.run);
+  for (const k of KEYS) bind(k, f[k] === undefined ? '—' : f[k]);
+  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : S.limits[i - S.verdicts.length] ? 3 : 0)));
+}
+
+function renderSources(list, rec) {
+  const items = list && Array.isArray(list.sources) ? list.sources : [];
+  const row = (s) => {
+    const r = rec && rec.items ? rec.items[s.id] : null, ok = !!(r && r.found);
+    return `<li id="src-${esc(s.id)}"><b>[${esc(label(s.id))}]</b> <a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a> <span class="by">· ${esc(s.by)} · ${esc(when(s.date))}</span> ${ok ? `<span class="tag cy">fragments read back ${esc(when(rec.at))}</span>` : SEALING}</li>`;
+  };
+  const outside = items.filter((s) => s.id[0] === 'S'), own = items.filter((s) => s.id[0] === 'E');
+  $('sources').innerHTML = items.length
+    ? `<h5>Outside sources</h5><ol>${outside.map(row).join('')}</ol><h5>Our own published records</h5><ol>${own.map(row).join('')}</ol>`
+    : SEALING;
+}
+
+// a chapter opens when a link to it, or to a source inside it, is followed
+function openFor(hash) {
+  const h = String(hash || '').replace(/^#/, ''), id = /^src-/.test(h) ? 'ch8' : /^ch\d$/.test(h) ? h : '';
+  const el = id ? $(id) : null;
+  if (el) el.open = true;
+}
+
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  const [list, rec] = await Promise.all([getJSON('data/sources.json'), getJSON('data/sources-run.json')]);
+  render();
+  renderSources(list, rec);
+  for (const a of document.querySelectorAll('[data-open]')) a.addEventListener('click', () => openFor(a.getAttribute('data-open')));
+  $('openAll').addEventListener('click', () => { for (let i = 1; i <= 8; i++) { const el = $(`ch${i}`); if (el) el.open = true; } });
+  $('printPaper').addEventListener('click', () => { for (let i = 1; i <= 8; i++) { const el = $(`ch${i}`); if (el) el.open = true; } window.print(); });
+  if (typeof addEventListener === 'function') addEventListener('hashchange', () => openFor(location.hash));
+  if (typeof location === 'object' && location.hash) openFor(location.hash);
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9, centre: (w) => [w > 820 ? 2.1 : 0, w > 820 ? 0 : 0.9, 0] });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i], l = S.limits[i - S.verdicts.length]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; else if (l) $('facet').innerHTML = `<b>${l.id} ${esc(l.name)}</b> · not stopped · ${esc(l.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render };
+</script>
+</body>
+</html>

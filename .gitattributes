@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff2 binary
+vendor/light/** -text
+vendor/sovereign-law/** -text
+vendor/claim-check/** -text
+data/library*.json -text

@@ -1,0 +1,268 @@
+{
+ "v": "trust-rail-sources-run/1",
+ "at": "2026-12-23",
+ "count": 26,
+ "all": true,
+ "items": {
+  "S1": {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 27394,
+    "sha256": "5dd7d76928737875f85be1849842ec106ce27f53dd7936e4371c32f2d5e431d9"
+   }
+  },
+  "S2": {
+   "url": "https://www.kiteworks.com/cybersecurity-risk-management/ai-agent-security-lethal-trifecta/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 332173,
+    "sha256": "9903494f2cd06dc1cf74d8c1f9e50777357424d4a4ef959985b523b9c4eccd20"
+   }
+  },
+  "S3": {
+   "url": "https://openai.com/index/hardening-atlas-against-prompt-injection",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 436912,
+    "sha256": "923172353a9fa0d0ff21159b1186b738d14536d3610195e955282f89ec77762e"
+   }
+  },
+  "S4": {
+   "url": "https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 105598,
+    "sha256": "9092007171bcd321e5cc66e97ca2e08ed6d0f2bf3f5e91b22bfabf639efa0169"
+   }
+  },
+  "S5": {
+   "url": "https://arxiv.org/abs/2604.06436",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 41793,
+    "sha256": "102bbd4bf5d6662ac473351687ea3614209d4d9090d198070d1c643698674e24"
+   }
+  },
+  "S6": {
+   "url": "https://arxiv.org/abs/2611.11571",
+   "found": true,
+   "quotes": 5,
+   "source": {
+    "kind": "html",
+    "bytes": 44413,
+    "sha256": "e00bec2ceb6e8e1962b305d224f61745a230913a8a1488578114f79136c4b078"
+   }
+  },
+  "S7": {
+   "url": "https://arxiv.org/abs/2512.08290",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 41692,
+    "sha256": "8b07461263dd10bef76141bdcbf0fb1499fd8887d645539a4aa3316b28fcaad1"
+   }
+  },
+  "S8": {
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327",
+   "found": true,
+   "quotes": 6,
+   "source": {
+    "kind": "html",
+    "bytes": 579435,
+    "sha256": "d3801a84ed8b27bfd43fb66dad6f15f0aaf957888254cfee627b9dcfadb82a3d"
+   }
+  },
+  "S9": {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 292023,
+    "sha256": "de776f858cb81d9b3b73a9673275206ada98d0938a015dcce697ff0ec5b8e390"
+   }
+  },
+  "S10": {
+   "url": "https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 85773,
+    "sha256": "3820b1de9cabb35a68abdc4e2392a26bdb11c0bda375b89da64756062c6acd72"
+   }
+  },
+  "S11": {
+   "url": "https://www.helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures/",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 89117,
+    "sha256": "afd2f2ccd4aadbf05ce760469d51d15cca1f69efdfbaa0d306d25626a2fe4a47"
+   }
+  },
+  "S12": {
+   "url": "https://www.helpnetsecurity.com/2026/09/03/sans-aws-agentic-ai-security/",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 86391,
+    "sha256": "c9f9d8273fabc502cc963a08c84a529a0b8b366020c72cd1b6b3009f5e361378"
+   }
+  },
+  "S13": {
+   "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 1445983,
+    "sha256": "5806fb78446bbba74fc7daaaa0184a5a95417507e25a93d2924fd5f17f670efa"
+   }
+  },
+  "S14": {
+   "url": "https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 489184,
+    "sha256": "0912aec3d1a242e505beb3aadf47617ace7148b1e7c7645ebb7340ab1f130c25"
+   }
+  },
+  "S15": {
+   "url": "https://www.veracode.com/resource/ai-generated-code-security-risks",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 478044,
+    "sha256": "28b813da19fccf30aed71b3db5818b0e6be54fc3d18bdd3fb10ff6fcb769cca8"
+   }
+  },
+  "S16": {
+   "url": "https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 83718,
+    "sha256": "5bde332807b909b5fd35501e02f72f407ee9a10605f9af1a97ec2cdf30309717"
+   }
+  },
+  "E1": {
+   "url": "https://sjgant80-hub.github.io/sovereign-law/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 149267,
+    "sha256": "f8afab17e632a1676392377b7f2cdf24477a651d096b32185c0220a4367777d5"
+   }
+  },
+  "E2": {
+   "url": "https://sjgant80-hub.github.io/witness/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 90975,
+    "sha256": "3fd8c7ce45ad2d412f72b3e033e6660bade6f16a6ed71638924e953bb33eb5d7"
+   }
+  },
+  "E3": {
+   "url": "https://sjgant80-hub.github.io/ai-black-box/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 249992,
+    "sha256": "6d779186a3e6cad368eba214cc927b23bda568e186087406c1df2baa5af5c911"
+   }
+  },
+  "E4": {
+   "url": "https://sjgant80-hub.github.io/git-revert-for-ai/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 259838,
+    "sha256": "41ee2f779ecff0c67d6b6d041993b69a3026633fe78ad4c6d877fcca16f3d418"
+   }
+  },
+  "E5": {
+   "url": "https://sjgant80-hub.github.io/ai-sovereign-identity/",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 801958,
+    "sha256": "d02645375481f5a173fb335b4891197c36b2386c1c6b23ef5b044c47cbed46f5"
+   }
+  },
+  "E6": {
+   "url": "https://sjgant80-hub.github.io/node-weld/",
+   "found": true,
+   "quotes": 1,
+   "source": {
+    "kind": "html",
+    "bytes": 241948,
+    "sha256": "dd402565e832060c24c750d3cad3183f37cd63345eb9973a814b78083f883963"
+   }
+  },
+  "E7": {
+   "url": "https://sjgant80-hub.github.io/break-it/",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 80093,
+    "sha256": "c341be95c843806db21e3e99d8980d0d15d5f71a972087ba1292241ad933cf8d"
+   }
+  },
+  "E8": {
+   "url": "https://sjgant80-hub.github.io/sovereign-ai-security/",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 45049,
+    "sha256": "330339f9fb325aefe304127f2acf06f47edfe511dd6d1140567c0c7fab460577"
+   }
+  },
+  "E9": {
+   "url": "https://sjgant80-hub.github.io/provable-agent-trust/",
+   "found": true,
+   "quotes": 2,
+   "source": {
+    "kind": "html",
+    "bytes": 117278,
+    "sha256": "b4ef700eb9868a5299d44bd5d4aa3045bd73b481f12e8ce4780a80c8afe1dbef"
+   }
+  },
+  "E10": {
+   "url": "https://www.ai-nativesolutions.com/",
+   "found": true,
+   "quotes": 3,
+   "source": {
+    "kind": "html",
+    "bytes": 114000,
+    "sha256": "8f9297a35364c283dc8450c2f056bbec238882ae55b8bba52de718d541d63881"
+   }
+  }
+ }
+}

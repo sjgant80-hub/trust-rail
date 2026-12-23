@@ -1,0 +1,17 @@
+{
+ "v": "trust-rail-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/agent.mjs": "cda9bd819abbcbc913167b6b7aa80cf05053e3f42163e720358ed7c1c2c8b34d",
+  "src/claims.mjs": "5146d55213b3f5ab48bbe7fd1fec2178b6d4742be785364d0f11b1fe0c05cd8c",
+  "src/firewall.mjs": "0ce2eccdf1b3394e591e253741d20c3de4b270da54034f2e136d37ab4f147086",
+  "src/library.mjs": "f3ecb7d60c34c33272626055309efda433b540804694d8dcfb42e9d164525c76",
+  "CLAIMS.md": "763a23e8f7fb730a339ed3502b60ec590f9c6acb5d407f52ac2e23b0c517663f",
+  "data/lexicon.json": "fd8ec7955d14e1f16884c5619167a2f1eb22e5a5473ab12b1b331ae751869125",
+  "data/library.json": "a56ae23c5b7ad6517f7616fa62ddd55cf623e8ac3b114f4133ba807008e621ea",
+  "data/library-fresh-b.json": "684876ebb739b29bf559edb313019caf01707f2f919171b750fa73aa8ee31cfe",
+  "data/library-fresh-a.json": "f767ac9f5c78a3dc78c5598ed5b2d21f828d7c142b510ca6ebf2a3adfa0d71f9",
+  "data/round1.json": "4a9e887d734ec74eca3247e438a34b397eaa50aec3a01e021732a0093d21a239",
+  "vendor/SOURCES.json": "c71188c219633bff89a7340df2af59618929441d73a2613bfa697cd0d88aee90"
+ }
+}

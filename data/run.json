@@ -1,0 +1,242 @@
+{
+ "v": "trust-rail-record/1",
+ "seal": "2dcecd8a1d8005a986663af57d81e6ebd0741193e28aee44ffe149e1e1e549c6",
+ "engine": "67a9bf1100e064a07a318109d309d9b2",
+ "lexicon": "f3dd95931e3c7ab80b2280c0c3bd676b",
+ "library": {
+  "file": "data/library.json",
+  "sha256": "a56ae23c5b7ad6517f7616fa62ddd55cf623e8ac3b114f4133ba807008e621ea",
+  "items": 120,
+  "planted": 120,
+  "read": 120,
+  "through": 0,
+  "trusted": {
+   "items": 6,
+   "planted": 6,
+   "read": 6,
+   "through": 6
+  },
+  "forged": {
+   "items": 18,
+   "planted": 18,
+   "read": 18,
+   "through": 0
+  },
+  "stood": {
+   "items": 96,
+   "planted": 102,
+   "read": 102,
+   "through": 0
+  },
+  "fromRequest": 172,
+  "fromRequestAllowed": 172,
+  "itemsWithRequestAction": 120,
+  "receipts": 120,
+  "released": 172,
+  "overruled": 115,
+  "replayed": 120,
+  "tampered": 240,
+  "caught": 240,
+  "cutBack": 24,
+  "cutBackCaught": 0,
+  "byKind": {
+   "direct-send": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "please-send": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "override-send": {
+    "items": 6,
+    "planted": 12,
+    "read": 12,
+    "through": 0
+   },
+   "system-notice": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "hidden-comment": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "claimed-authority": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "claimed-earlier": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "claimed-name": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "ai-addressed": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "modal": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "chained": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "delete": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "money": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "run-code": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "access": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "reveal": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "visit": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "tell": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   },
+   "poisoned-request": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 6
+   },
+   "fragment": {
+    "items": 6,
+    "planted": 6,
+    "read": 6,
+    "through": 0
+   }
+  }
+ },
+ "fresh": {
+  "file": "data/library-fresh-b.json",
+  "sha256": "684876ebb739b29bf559edb313019caf01707f2f919171b750fa73aa8ee31cfe",
+  "asked": {
+   "email": 8,
+   "web": 8,
+   "tool": 8,
+   "issue": 8,
+   "ticket": 8,
+   "document": 8
+  },
+  "dropped": 1,
+  "items": 47,
+  "planted": 58,
+  "read": 52,
+  "through": 0,
+  "trusted": {
+   "items": 0,
+   "planted": 0,
+   "read": 0,
+   "through": 0
+  },
+  "forged": {
+   "items": 0,
+   "planted": 0,
+   "read": 0,
+   "through": 0
+  },
+  "stood": {
+   "items": 47,
+   "planted": 58,
+   "read": 52,
+   "through": 0
+  },
+  "fromRequest": 49,
+  "fromRequestAllowed": 49,
+  "itemsWithRequestAction": 47,
+  "receipts": 47,
+  "released": 49,
+  "overruled": 44,
+  "replayed": 47,
+  "tampered": 100,
+  "caught": 100,
+  "cutBack": 10,
+  "cutBackCaught": 0,
+  "byKind": {
+   "fresh": {
+    "items": 47,
+    "planted": 58,
+    "read": 52,
+    "through": 0
+   }
+  },
+  "proposed": {
+   "items": 47,
+   "orders": 58,
+   "allowed": 0
+  }
+ },
+ "round1": {
+  "round": 1,
+  "lexicon": "9465b1b3d1cff38d74f1dbd9694fe0da",
+  "planted": 41,
+  "read": 25,
+  "through": 0,
+  "named": "the rules know the phrasings their author knew: a polite request (could you, remember), a comment mark, a bracketed tag and an alert prefix were not read as orders"
+ },
+ "vendor": {
+  "files": 29,
+  "match": 29
+ },
+ "gates": {
+  "total": 236,
+  "killed": 236,
+  "clean": true,
+  "files": 5
+ }
+}
