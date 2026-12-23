@@ -6,10 +6,10 @@
 // a reader that invents a source has found nothing. Nothing in the record names the model.
 //   node scripts/cold-read.mjs --url <url> [--out data/cold-read.json]
 import { chrome, sleep } from '../vendor/sovereign-law/scripts/chrome.mjs';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
-const URL_ = arg('--url', 'https://sjgant80-hub.github.io/trust-rail/'), OUT = arg('--out', null), ROUTER = 'http://127.0.0.1:17350/v1/chat/completions';
+const URL_ = arg('--url', 'https://sjgant80-hub.github.io/trust-rail/'), OUT = arg('--out', null), ROUTER = 'http://127.0.0.1:17350/v1/chat/completions', ONLY = arg('--only', null);
 const PERSONAS = [
   { who: 'ciso', role: 'the chief information security officer of a regulated bank', qs: [
     'What is the one-line claim of this page?',
@@ -53,21 +53,41 @@ const flat = norm(page), words = flat.split(' '), grams = new Set(words.slice(2)
 const onPage = (quote) => { const q = norm(quote), w = q.split(' '); if (flat.includes(q)) return true; if (w.length < 8) return false; const g = w.slice(2).map((x, i) => `${w[i]} ${w[i + 1]} ${x}`); return g.filter((x) => grams.has(x)).length / g.length >= 0.75; };
 console.log(`the page, read cold: ${page.split(/\s+/).length} words`);
 
+// every JSON object that carries a "q" in the reply, however the reader wrapped them (an array, lines, a code block)
+const objectsIn = (t) => {
+  const out = [];
+  for (let i = 0, depth = 0, start = -1, str = false; i < t.length; i++) {
+    const ch = t[i];
+    if (str) { if (ch === '\\') i++; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true;
+    else if (ch === '{') { if (depth++ === 0) start = i; }
+    else if (ch === '}' && depth > 0 && --depth === 0) { try { const o = JSON.parse(t.slice(start, i + 1)); if (o && o.q !== undefined) out.push(o); } catch { /* not one of ours */ } }
+  }
+  return out;
+};
+let spend = 0;
+const VIA = process.env.COLD_READ_URL ? { url: process.env.COLD_READ_URL, model: process.env.COLD_READ_MODEL, key: (/apikey\s*=\s*"([^"]+)"/.exec(readFileSync(process.env.COLD_READ_KEYFILE, 'utf8')) || [])[1] } : null;
 const ask = async (p) => {
   const prompt = `You are ${p.role}. You have been sent the web page below and have never seen it before. Answer each question using ONLY the page.\n\nReply with JSON only, no other words: an array with one object for each question, in order: {"q": the number of the question, "answer": one or two plain sentences, "quote": ONE sentence or phrase copied EXACTLY from the page that shows the answer, or "" if the page does not answer it}. If the page does not answer the question, set "answer" to "NOT ON THE PAGE".\n\nQuestions:\n${p.qs.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\n=== THE PAGE ===\n${page}`;
   for (let tries = 0; tries < 4; tries++) {
     try {
-      const r = await fetch(ROUTER, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kar-job': 'idea', 'x-kar-public': '1', 'x-kar-nocache': '1' }, body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 4000 }), signal: AbortSignal.timeout(300000) });
+      // by default the estate's router (a free chain, public job); with COLD_READ_URL, COLD_READ_MODEL and COLD_READ_KEYFILE set in the shell, a paid endpoint, whose cost is added up and written to the record
+      const r = VIA
+        ? await fetch(VIA.url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${VIA.key}` }, body: JSON.stringify({ model: VIA.model, messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 4000, chat_template_kwargs: { enable_thinking: false } }), signal: AbortSignal.timeout(300000) })
+        : await fetch(ROUTER, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kar-job': 'idea', 'x-kar-public': '1', 'x-kar-nocache': '1' }, body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 4000 }), signal: AbortSignal.timeout(300000) });
       const j = await r.json(), t = String(j.choices?.[0]?.message?.content || '');
-      const from = t.search(/\[\s*\{/), to = t.lastIndexOf('}');
-      return JSON.parse(t.slice(from, to + 1).replace(/\s*$/, '') + ']');
-    } catch (e) { console.log(`  ${p.who}: try ${tries + 1} failed (${String(e.message).slice(0, 80)})`); }
+      if (!r.ok) throw new Error(`the router said ${r.status}: ${String(j.error?.message || '').slice(0, 60)}`);
+      if (typeof j.cost === 'number') spend += j.cost;
+      const rows = objectsIn(t);
+      if (rows.length === 0) throw new Error('no answers in the reply');
+      return rows;
+    } catch (e) { console.log(`  ${p.who}: try ${tries + 1} failed (${String(e.message).slice(0, 90)})`); await new Promise((r) => setTimeout(r, 20000)); }
   }
   return null;
 };
 
 const out = { url: URL_, at: new Date().toISOString().slice(0, 10), words: page.split(/\s+/).length, personas: [] };
-for (const p of PERSONAS) {
+for (const p of PERSONAS.filter((x) => ONLY === null || ONLY.split(',').includes(x.who))) {
   const rows = await ask(p);
   if (!Array.isArray(rows)) { out.personas.push({ who: p.who, asked: p.qs.length, answered: 0, gaps: p.qs.map((q) => ({ q, why: 'the reader did not answer' })) }); console.log(`${p.who}: no answer`); continue; }
   const gaps = [];
@@ -80,6 +100,7 @@ for (const p of PERSONAS) {
   out.personas.push({ who: p.who, asked: p.qs.length, answered: p.qs.length - gaps.length, gaps });
   console.log(`${p.who}: ${p.qs.length - gaps.length} of ${p.qs.length} answered from the page${gaps.length ? '\n' + gaps.map((g) => `   GAP ${g.q} — ${g.why}${g.quote ? ` ("${g.quote}")` : ''}`).join('\n') : ''}`);
 }
+if (spend > 0) out.spendUsd = Math.round(spend * 1e4) / 1e4;
 out.asked = out.personas.reduce((a, p) => a + p.asked, 0); out.answered = out.personas.reduce((a, p) => a + p.answered, 0);
 console.log(`\n${out.answered} of ${out.asked} questions answered from the page itself`);
 if (OUT) writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');

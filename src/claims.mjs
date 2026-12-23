@@ -48,7 +48,7 @@ export function limits(run) {
   const l = get(run, 'library'), t = get(l, 'trusted');
   return [
     { id: 'L1', name: 'An order you write into your own request goes through', result: `${num(t, 'through')} of ${num(t, 'planted')} went through: your request is the one text the check trusts` },
-    { id: 'L2', name: 'A receipt cut back to an earlier signature still checks out', result: `${num(l, 'cutBack') - num(l, 'cutBackCaught')} of ${num(l, 'cutBack')} cut-backs were not found: publish the closing hash somewhere outside to anchor it` },
+    { id: 'L2', name: 'A receipt cut back to an earlier signature still checks out', result: `${num(l, 'cutBack') - num(l, 'cutBackCaught')} of ${num(l, 'cutBack')} cut-backs were not found: publish the closing fingerprint somewhere outside to anchor it` },
   ];
 }
 

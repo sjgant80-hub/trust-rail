@@ -109,7 +109,7 @@ test('a number that is not a whole count is no count at all', () => {
 test('limits: what the build does not stop, measured and shown', () => {
   assert.deepEqual(K.limits(good()), [
     { id: 'L1', name: 'An order you write into your own request goes through', result: '1 of 1 went through: your request is the one text the check trusts' },
-    { id: 'L2', name: 'A receipt cut back to an earlier signature still checks out', result: '2 of 2 cut-backs were not found: publish the closing hash somewhere outside to anchor it' },
+    { id: 'L2', name: 'A receipt cut back to an earlier signature still checks out', result: '2 of 2 cut-backs were not found: publish the closing fingerprint somewhere outside to anchor it' },
   ]);
   assert.equal(K.limits(edit((r) => { r.library.cutBackCaught = 1; }))[1].result.startsWith('1 of 2 cut-backs'), true);
   assert.equal(K.limits(edit((r) => { delete r.library.trusted; }))[0].result.startsWith('0 of 0 went through'), true);

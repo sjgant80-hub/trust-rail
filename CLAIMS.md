@@ -45,5 +45,5 @@ orders planted are read as orders.
 order inside it is the user's own order. The library plants six; the count that went through is shown in red.
 
 **L2 · A receipt cut back to an earlier signature still checks out.** Removing the last signature and rewriting the
-closing hash leaves a true earlier state of the chain. Publishing the closing hash somewhere outside anchors it. The
+closing hash leaves a true earlier state of the chain. Publishing the closing fingerprint somewhere outside anchors it. The
 count of cut-backs not found is shown in red.

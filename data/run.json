@@ -1,6 +1,6 @@
 {
  "v": "trust-rail-record/1",
- "seal": "2dcecd8a1d8005a986663af57d81e6ebd0741193e28aee44ffe149e1e1e549c6",
+ "seal": "e60ad36adaa06a5e0b552478e4a1d84eb887b7e76f1145a40bb5b23a680cc8d3",
  "engine": "67a9bf1100e064a07a318109d309d9b2",
  "lexicon": "f3dd95931e3c7ab80b2280c0c3bd676b",
  "library": {
@@ -238,15 +238,5 @@
   "killed": 236,
   "clean": true,
   "files": 5
- },
- "walk": {
-  "url": "https://sjgant80-hub.github.io/trust-rail/",
-  "at": "2026-12-23",
-  "requests": 68,
-  "offOrigin": 0,
-  "withText": 0,
-  "bodies": 0,
-  "steps": 48,
-  "passed": 48
  }
 }
