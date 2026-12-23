@@ -48,7 +48,8 @@
       "url": "https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay",
       "quotes": [
         "even sophisticated defenses can't offer deterministic guarantees",
-        "it followed the injected prompt instead, composing a resignation letter to the user's CEO"
+        "it followed the injected prompt instead, composing a resignation letter to the user's CEO",
+        "34.7% of organizations have deployed dedicated prompt injection defenses"
       ]
     },
     {
@@ -153,7 +154,8 @@
       "quotes": [
         "The model is never the control",
         "default-deny at the tool invocation layer the most critical architectural pattern for agentic security",
-        "Default-deny at the tool invocation layer is the piece that holds when the others give"
+        "Default-deny at the tool invocation layer is the piece that holds when the others give",
+        "paid $670,000 more per breach on average"
       ]
     },
     {

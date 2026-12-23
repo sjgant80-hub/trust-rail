@@ -37,7 +37,7 @@
   "S4": {
    "url": "https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay",
    "found": true,
-   "quotes": 2,
+   "quotes": 3,
    "source": {
     "kind": "html",
     "bytes": 105598,
@@ -117,11 +117,11 @@
   "S12": {
    "url": "https://www.helpnetsecurity.com/2026/09/03/sans-aws-agentic-ai-security/",
    "found": true,
-   "quotes": 3,
+   "quotes": 4,
    "source": {
     "kind": "html",
-    "bytes": 86391,
-    "sha256": "c9f9d8273fabc502cc963a08c84a529a0b8b366020c72cd1b6b3009f5e361378"
+    "bytes": 86298,
+    "sha256": "ddd04296bf4a9c2f98e92eb140ea5418be77c8754f2afac5caf3358ea5cd4b9a"
    }
   },
   "S13": {
