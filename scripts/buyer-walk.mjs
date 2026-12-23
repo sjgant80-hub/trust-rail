@@ -67,7 +67,7 @@ try {
   ask('cfo', 'how many companies already have a defence, from a source I can open', has(page, /Only 34\.7% of the 100 technical leaders/) && await cited('S4'), 'the share of companies with a defence is not shown with its source');
   ask('cfo', 'what is left over after the control, so I can weigh the rest', has(page, /Your own request is trusted/) && await q('document.querySelectorAll("#limitStack .srow.red").length >= 2'));
   ask('cfo', 'is there a certification, and what is it aimed at', has(page, /Is there a certification\? None is claimed/) && has(page, /Agent Goal Hijack and Tool Misuse and Exploitation/) && await cited('S13'));
-  ask('cfo', 'who supplies it and supports it, and who owns what I run', has(page, /AI Native Solutions supplies it and supports it, and because the code is MIT-licensed and public, you own what you run/));
+  ask('cfo', 'who supplies it and supports it, and who owns what I run', has(page, /AI Native Solutions supplies it and agrees the support terms with each customer, and because the code is MIT-licensed and public, you own what you run/));
 
   console.log('\n— the COO and the board —');
   ask('coo', 'what changes in the daily work', has(page, /Most actions pass without a person, because most come from the request/));

@@ -42,7 +42,7 @@ const PERSONAS = [
     'How many organisations have a dedicated defence against prompt injection today, according to a source the page cites?',
     'What does the page say the control does not stop, so I can weigh the risk that is left?',
     'Does the page claim a certification, and what is the control aimed at instead?',
-    'Who supplies and supports it, and who owns what I would run?'] },
+    'Who supplies it, how are the support terms set, and who owns what I would run?'] },
   { who: 'coo', role: 'the chief operating officer of a company that runs software agents in its daily work, who must also brief the board', qs: [
     'What changes in the daily work of the people who use the agent?',
     'What happens to an action the check refuses?',
