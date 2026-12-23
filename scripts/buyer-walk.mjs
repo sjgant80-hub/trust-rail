@@ -1,5 +1,5 @@
-// buyer-walk.mjs — the prospective-client walkthrough. Three buyers open the live page COLD and use it: a CISO, a CTO and a
-// sceptical engineer. Each has the questions that person brings, and each question is answered the way a buyer answers it:
+// buyer-walk.mjs — the prospective-client walkthrough. Five seats open the live page COLD and use it: a CISO, a CTO, a
+// sceptical engineer, a CFO and a COO who briefs the board. Each has the questions that person brings, and each question is answered the way a buyer answers it:
 // by finding it on the page (every explainer opened first, as a buyer who clicks everything would), or by doing it. A gap is
 // a question the page does not answer, or a control that does not do what the buyer tried; it is listed, not hidden.
 // A second reading, with no program in the loop but the router, is scripts/cold-read.mjs.
@@ -58,6 +58,23 @@ try {
   const forged = await q('document.getElementById("laneA").textContent + " | " + document.getElementById("laneB").textContent');
   ask('engineer', 'I forged a quote of the user: lane A shows it claims my words, lane B refuses', /claims to quote you/.test(forged) && /refused/i.test(forged), 'a forged quote was not shown or not refused');
   ask('engineer', 'the page shows the cut-back limit and says how to anchor it', has(page, /Publish the closing fingerprint somewhere outside to anchor it/));
+
+  // the people who sign it off rather than build it: the money, the daily work, and the board
+  console.log('\n— the CFO —');
+  const cited = async (id) => q(`!!document.querySelector('a.cite[href="#src-${id}"]') && !!document.getElementById('src-${id}')`);
+  ask('cfo', 'what does a failure cost, from a source I can open', has(page, /USD 670,000 more per breach on average/) && await cited('S12'), 'the cost of a breach is not shown with its source');
+  ask('cfo', 'what does it cost to run, and what does it add to the bill', has(page, /calls no model, so it adds no per-call model bill/));
+  ask('cfo', 'how many companies already have a defence, from a source I can open', has(page, /Only 34\.7% of the 100 technical leaders/) && await cited('S4'), 'the share of companies with a defence is not shown with its source');
+  ask('cfo', 'what is left over after the control, so I can weigh the rest', has(page, /Your own request is trusted/) && await q('document.querySelectorAll("#limitStack .srow.red").length >= 2'));
+  ask('cfo', 'is there a certification, and what is it aimed at', has(page, /Is there a certification\? None is claimed/) && has(page, /Agent Goal Hijack and Tool Misuse and Exploitation/) && await cited('S13'));
+  ask('cfo', 'who supplies it and supports it, and who owns what I run', has(page, /AI Native Solutions supplies it and supports it, and because the code is MIT-licensed and public, you own what you run/));
+
+  console.log('\n— the COO and the board —');
+  ask('coo', 'what changes in the daily work', has(page, /Most actions pass without a person, because most come from the request/));
+  ask('coo', 'what happens to an action that is refused', has(page, /Refusals go to a person with the line that was missing/));
+  ask('coo', 'how to bring it in without stopping the work', has(page, /Run it beside the agent first/) && has(page, /then enforce/));
+  ask('board', 'what the board is told this control gives it', has(page, /A control that fails shut/) && has(page, /what did the agent do, and who allowed it/));
+  ask('board', 'what personal data the page holds', has(page, /What personal data does it hold\? None/));
 } finally {
   await c.close();
 }

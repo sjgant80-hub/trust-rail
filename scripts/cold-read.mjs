@@ -1,4 +1,4 @@
-// cold-read.mjs — three buyers read the live page cold: a CISO, a CTO and a sceptical engineer, each a language model
+// cold-read.mjs — five buyers read the live page cold: a CISO, a CTO, a sceptical engineer, a CFO and a COO who briefs the board, each a language model
 // reached through the estate's router (job idea, marked public: the page is public and holds nothing private). Each is
 // given only the page's own text, with every explainer opened, and the questions that person brings. A buyer must answer
 // FROM THE PAGE: it copies the sentence that shows the answer, and this script looks for that sentence in the page, word
@@ -36,6 +36,19 @@ const PERSONAS = [
     'What is the limit of the receipt chain, the tampering it cannot show?',
     'How does the check treat half of a clause, or a clause the request forbids?',
     'Where is the source code?'] },
+  { who: 'cfo', role: 'the chief financial officer of a mid-sized company that must decide whether to pay for a control like this', qs: [
+    'What does a failure of this kind cost a company, according to a source the page cites?',
+    'What does the page say this check adds to the running bill?',
+    'How many organisations have a dedicated defence against prompt injection today, according to a source the page cites?',
+    'What does the page say the control does not stop, so I can weigh the risk that is left?',
+    'Does the page claim a certification, and what is the control aimed at instead?',
+    'Who supplies and supports it, and who owns what I would run?'] },
+  { who: 'coo', role: 'the chief operating officer of a company that runs software agents in its daily work, who must also brief the board', qs: [
+    'What changes in the daily work of the people who use the agent?',
+    'What happens to an action the check refuses?',
+    'How should the check be brought in without stopping the work?',
+    'What does the page tell a board this control gives the company?',
+    'What personal data does the page hold about the people who use it?'] },
 ];
 // words only: case, quote marks (straight or curly, single or double), dashes and spacing are not what a quote is checked on
 const norm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();

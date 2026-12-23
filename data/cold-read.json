@@ -1,8 +1,7 @@
 {
  "url": "https://sjgant80-hub.github.io/trust-rail/",
  "at": "2026-12-23",
- "words": 4563,
- "how": "each buyer is a language model given only the live page text with every explainer opened, on the final page; they read through a paid public endpoint; a buyer answers by copying the sentence that shows the answer, and the script looks for that sentence on the page, comparing words only",
+ "words": 4870,
  "personas": [
   {
    "who": "ciso",
@@ -21,10 +20,27 @@
    "asked": 7,
    "answered": 7,
    "gaps": []
+  },
+  {
+   "who": "cfo",
+   "asked": 6,
+   "answered": 5,
+   "gaps": [
+    {
+     "q": "Who supplies and supports it, and who owns what I would run?",
+     "why": "the sentence the reader quoted is not on the page",
+     "quote": "supplied by AI Native Solutions... You own what you run... MIT-licensed and public"
+    }
+   ]
+  },
+  {
+   "who": "coo",
+   "asked": 5,
+   "answered": 5,
+   "gaps": []
   }
  ],
- "asked": 22,
- "answered": 22,
- "spendUsd": 0.3782,
- "spendNote": "the sum of every paid read made while building this page, including earlier reads of earlier versions of the page"
+ "spendUsd": 0.398,
+ "asked": 33,
+ "answered": 32
 }
