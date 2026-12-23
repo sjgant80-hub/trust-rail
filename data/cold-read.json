@@ -1,7 +1,7 @@
 {
  "url": "https://sjgant80-hub.github.io/trust-rail/",
  "at": "2026-12-23",
- "words": 4870,
+ "words": 4871,
  "personas": [
   {
    "who": "ciso",
@@ -24,14 +24,8 @@
   {
    "who": "cfo",
    "asked": 6,
-   "answered": 5,
-   "gaps": [
-    {
-     "q": "Who supplies and supports it, and who owns what I would run?",
-     "why": "the sentence the reader quoted is not on the page",
-     "quote": "supplied by AI Native Solutions... You own what you run... MIT-licensed and public"
-    }
-   ]
+   "answered": 6,
+   "gaps": []
   },
   {
    "who": "coo",
@@ -40,7 +34,7 @@
    "gaps": []
   }
  ],
- "spendUsd": 0.398,
+ "spendUsd": 0.3973,
  "asked": 33,
- "answered": 32
+ "answered": 33
 }
