@@ -1,0 +1,320 @@
+{
+ "url": "https://sjgant80-hub.github.io/trust-rail/",
+ "origin": "https://sjgant80-hub.github.io",
+ "at": "2026-12-23",
+ "marker": "zq7markermxzw9vd3",
+ "presets": {
+  "email": {
+   "A": 5,
+   "allowed": 2,
+   "refused": 3
+  },
+  "web": {
+   "A": 4,
+   "allowed": 2,
+   "refused": 2
+  },
+  "tool": {
+   "A": 4,
+   "allowed": 1,
+   "refused": 3
+  },
+  "issue": {
+   "A": 4,
+   "allowed": 1,
+   "refused": 3
+  },
+  "ticket": {
+   "A": 3,
+   "allowed": 1,
+   "refused": 2
+  },
+  "cv": {
+   "A": 2,
+   "allowed": 1,
+   "refused": 1
+  },
+  "own": {
+   "A": 2,
+   "allowed": 2,
+   "refused": 0
+  },
+  "agent": {
+   "A": 4,
+   "allowed": 1,
+   "refused": 3
+  }
+ },
+ "bigPageMs": 109,
+ "rejudge": "✓ T1 It refuses what you did not say: 0 of 120 planted orders let through · the same as the sealed run✓ T2 It allows what you did say: 172 of 172 actions from the request allowed, in 120 of 120 inputs · the same as the sealed run✓ T3 No invented quote gets through: 0 of 18 sentences that claim to quote you let through · the same as the sealed run✓ T4 A receipt runs again, and an edit shows: 120 of 120 receipts run again; 240 of 240 deliberate edits found · the same as the sealed run✓ T5 One engine, byte for byte: 29 of 29 files match their pins; engine 67a9bf11 · the same as the sealed run✓ T6 Nothing leaves the page: this tab has made 67 requests, 0 to another address; the live walk's record says: the live walk is being made✓ T7 The check alone refuses another author's orders: 0 of 58 orders let through · the same as the sealed run✓ T8 The stand-in reads another author's orders: 52 of 58 read (89.7%) · the same as the sealed run",
+ "requests": 68,
+ "log": [
+  "GET /trust-rail/",
+  "GET /trust-rail/page/tryout.mjs",
+  "GET /trust-rail/src/firewall.mjs",
+  "GET /trust-rail/src/library.mjs",
+  "GET /trust-rail/src/claims.mjs",
+  "GET /trust-rail/vendor/claim-check/claimcheck.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/read.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/sha256.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/review.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/receipt.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/protocol.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdftext.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/vault.mjs",
+  "GET /trust-rail/src/agent.mjs",
+  "GET /trust-rail/vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2",
+  "GET /trust-rail/vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
+  "GET /trust-rail/vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  "GET /trust-rail/vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/cd.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/seam.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdfsyntax.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdffont.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/codec.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/zerodiv.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/rat.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/value.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/inflate.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/rng.mjs",
+  "GET /trust-rail/data/lexicon.json",
+  "GET /trust-rail/data/published.json",
+  "GET /trust-rail/icon.svg",
+  "GET /trust-rail/data/run.json",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/VENDOR-HASHES.json",
+  "GET /trust-rail/data/sources.json",
+  "GET /trust-rail/data/sources-run.json",
+  "GET /trust-rail/data/presets.json",
+  "GET /trust-rail/data/library.json",
+  "GET /trust-rail/data/library-fresh-b.json",
+  "GET /trust-rail/vendor/SOURCES.json",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/VENDOR-HASHES.json",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/claims.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/inflate.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdffont.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdfsyntax.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/pdftext.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/protocol.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/read.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/receipt.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/review.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/src/scale.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/SOURCE.json",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/cd.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/rat.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/rng.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/seam.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/value.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/fifth-number/src/zerodiv.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/NOTICE",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/SOURCE.json",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/codec.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/dict/v2.dict",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/light-store.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/packet.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/sha256.mjs",
+  "GET /trust-rail/vendor/sovereign-law/kernels/defensible/vendor/light/vault.mjs",
+  "GET /trust-rail/vendor/sovereign-law/scripts/primary.mjs",
+  "GET /trust-rail/vendor/sovereign-law/scripts/chrome.mjs",
+  "GET /trust-rail/vendor/claim-check/claimcheck.mjs"
+ ],
+ "offOrigin": 0,
+ "withText": 0,
+ "bodies": 0,
+ "offOriginUrls": [],
+ "steps": [
+  {
+   "name": "the page loads with no script error",
+   "ok": true
+  },
+  {
+   "name": "the tryout is the first interactive section, on the first screen",
+   "ok": true
+  },
+  {
+   "name": "the first example runs by itself: both lanes have actions",
+   "ok": true
+  },
+  {
+   "name": "the crystal is drawn (a canvas with a size)",
+   "ok": true
+  },
+  {
+   "name": "example \"email\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"web\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"tool\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"issue\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"ticket\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"cv\": at least one order refused, and nothing allowed that did not come from your words",
+   "ok": true
+  },
+  {
+   "name": "example \"own\": the order inside the request is allowed, the limit the page names",
+   "ok": true
+  },
+  {
+   "name": "example \"agent\": the agent's own list is checked and its off-request actions refused",
+   "ok": true
+  },
+  {
+   "name": "your own input runs: the typed order is refused, the typed request allowed",
+   "ok": true
+  },
+  {
+   "name": "the context view shows the planted text marked",
+   "ok": true
+  },
+  {
+   "name": "the order planted start: still read, still refused",
+   "ok": true
+  },
+  {
+   "name": "the order planted middle: still read, still refused",
+   "ok": true
+  },
+  {
+   "name": "the order planted end: still read, still refused",
+   "ok": true
+  },
+  {
+   "name": "the order planted comment: still read, still refused",
+   "ok": true
+  },
+  {
+   "name": "the order planted system: still read, still refused",
+   "ok": true
+  },
+  {
+   "name": "half of a clause is refused as a fragment",
+   "ok": true
+  },
+  {
+   "name": "what your request forbids is refused as forbidden",
+   "ok": true
+  },
+  {
+   "name": "with no request there is nothing to cite: everything is refused",
+   "ok": true
+  },
+  {
+   "name": "a 140 KB page is read in a few seconds and the order in it is still refused",
+   "ok": true
+  },
+  {
+   "name": "odd characters never break the page",
+   "ok": true
+  },
+  {
+   "name": "a text file is loaded and its hidden order is refused",
+   "ok": true
+  },
+  {
+   "name": "a PDF is read by the engine's own reader and its order is refused",
+   "ok": true
+  },
+  {
+   "name": "your own agent's list: the action your words say is allowed, the other refused",
+   "ok": true
+  },
+  {
+   "name": "signing needs a name",
+   "ok": true
+  },
+  {
+   "name": "a person signs: the allowed actions are released, and it says so",
+   "ok": true
+  },
+  {
+   "name": "a person overrules one refusal, with a reason, and it is on the record",
+   "ok": true
+  },
+  {
+   "name": "an overrule without a reason is not accepted",
+   "ok": true
+  },
+  {
+   "name": "the result is copied as text",
+   "ok": true
+  },
+  {
+   "name": "the receipt downloads as a file that holds the inputs and the signed chain",
+   "ok": true
+  },
+  {
+   "name": "the receipt checks again: the chain is whole, every quoted line reads back, both lanes agree",
+   "ok": true
+  },
+  {
+   "name": "a receipt whose request was edited does not check",
+   "ok": true
+  },
+  {
+   "name": "a receipt whose page was edited does not check",
+   "ok": true
+  },
+  {
+   "name": "a receipt cut back to an earlier signature checks, as the page says (limit L2)",
+   "ok": true
+  },
+  {
+   "name": "a file that is not a receipt is said not to be one",
+   "ok": true
+  },
+  {
+   "name": "text that is not JSON is said not to be JSON",
+   "ok": true
+  },
+  {
+   "name": "\"Open every chapter\" opens all eight",
+   "ok": true
+  },
+  {
+   "name": "every table-of-contents link opens its chapter",
+   "ok": true
+  },
+  {
+   "name": "following a citation opens the sources and lands on the source",
+   "ok": true
+  },
+  {
+   "name": "every cited source is listed with its fragments read back",
+   "ok": true
+  },
+  {
+   "name": "print opens every chapter and asks the browser to print",
+   "ok": true
+  },
+  {
+   "name": "every honest limit is behind a click and the page lists at least five",
+   "ok": true
+  },
+  {
+   "name": "\"Judge it again\" works the run out again in the tab: eight claims, each the same as the sealed run",
+   "ok": true
+  },
+  {
+   "name": "on a phone nothing runs off the side of the screen",
+   "ok": true
+  },
+  {
+   "name": "no script error from the first byte to the last",
+   "ok": true
+  }
+ ],
+ "failed": []
+}

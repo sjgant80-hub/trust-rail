@@ -170,6 +170,8 @@ try {
   const reqs = c.requests.map((r) => ({ url: r.url, method: r.method, body: r.body === true }));
   const decoded = (u) => { try { return decodeURIComponent(u); } catch { return u; } };
   result.requests = reqs.length;
+  // every request, by method and path (an address on another origin in full): the page's own address is the walk's start
+  result.log = reqs.map((r) => { const u = new URL(r.url); return `${r.method} ${u.origin === origin ? u.pathname : r.url}${r.body ? ' (with a body)' : ''}`; });
   result.offOrigin = reqs.filter((r) => new URL(r.url).origin !== origin).length;
   result.withText = reqs.filter((r) => decoded(r.url).includes(marker)).length;
   result.bodies = reqs.filter((r) => r.body || r.method !== 'GET').length;

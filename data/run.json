@@ -238,5 +238,15 @@
   "killed": 236,
   "clean": true,
   "files": 5
+ },
+ "walk": {
+  "url": "https://sjgant80-hub.github.io/trust-rail/",
+  "at": "2026-12-23",
+  "requests": 68,
+  "offOrigin": 0,
+  "withText": 0,
+  "bodies": 0,
+  "steps": 48,
+  "passed": 48
  }
 }
