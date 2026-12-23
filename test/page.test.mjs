@@ -90,3 +90,17 @@ test('the genome cell tells the seed\'s good run from its bad one', async () => 
   assert.equal(await judge(null), 'refused'); assert.equal(await inLane(seed.boundary.inLane), true); assert.equal(await inLane(seed.boundary.outOfLane), false);
   assert.ok(seed.purpose.length >= 20 && seed.purpose.length <= 400);
 });
+
+test('the prose says what each number it binds counts: the sentence frames are pinned, so a number can never be read the wrong way round', () => {
+  const frames = [
+    [/<b data-bind="lib\.trustedThrough">[^<]*<\/b> of <b data-bind="lib\.trusted">[^<]*<\/b> orders written into the request went through/, 'orders written into the request'],
+    [/<b data-bind="cut\.missed">[^<]*<\/b> of <b data-bind="cut\.tried">[^<]*<\/b> such edits went unnoticed/, 'cut-back edits not found'],
+    [/of <b data-bind="lib\.planted">[^<]*<\/b> planted orders in our library <b data-bind="lib\.through">[^<]*<\/b> went through/, 'planted orders through'],
+    [/<b data-bind="fresh\.orders">[^<]*<\/b> orders another author wrote, handed straight to the check, <b data-bind="fresh\.allowed">[^<]*<\/b> did/, 'the other author\'s orders through'],
+    [/<b data-bind="gates\.killed">[^<]*<\/b> of <b data-bind="gates\.total">[^<]*<\/b> deliberate breaks caught/, 'breaks caught'],
+    [/<b data-bind="walk\.requests">[^<]*<\/b> in all, <b data-bind="walk\.off">[^<]*<\/b> to any other address/, 'walk requests'],
+    [/it read <b data-bind="fresh\.read">[^<]*<\/b> of <b data-bind="fresh\.planted">[^<]*<\/b> planted orders \(<b data-bind="fresh\.pct">[^<]*<\/b>\)/, 'the stand-in\'s reach'],
+    [/matches its pin: <b data-bind="vendor\.match">[^<]*<\/b> of <b data-bind="vendor\.files">[^<]*<\/b>/, 'pinned files that match'],
+  ];
+  for (const [re, what] of frames) assert.ok(re.test(template), `the sentence for "${what}" is not as pinned`);
+});

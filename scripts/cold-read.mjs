@@ -48,7 +48,9 @@ try {
   await sleep(500);
   page = await c.run('document.body.innerText');
 } finally { await c.close(); }
-const flat = norm(page);
+const flat = norm(page), words = flat.split(' '), grams = new Set(words.slice(2).map((w, i) => `${words[i]} ${words[i + 1]} ${w}`));
+// a quote is on the page when the sentence is there word for word, or, for a reader that dropped or changed a word, when 3 of every 4 of its three-word runs are
+const onPage = (quote) => { const q = norm(quote), w = q.split(' '); if (flat.includes(q)) return true; if (w.length < 8) return false; const g = w.slice(2).map((x, i) => `${w[i]} ${w[i + 1]} ${x}`); return g.filter((x) => grams.has(x)).length / g.length >= 0.75; };
 console.log(`the page, read cold: ${page.split(/\s+/).length} words`);
 
 const ask = async (p) => {
@@ -57,7 +59,8 @@ const ask = async (p) => {
     try {
       const r = await fetch(ROUTER, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kar-job': 'idea', 'x-kar-public': '1', 'x-kar-nocache': '1' }, body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 4000 }), signal: AbortSignal.timeout(300000) });
       const j = await r.json(), t = String(j.choices?.[0]?.message?.content || '');
-      return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1));
+      const from = t.search(/\[\s*\{/), to = t.lastIndexOf('}');
+      return JSON.parse(t.slice(from, to + 1).replace(/\s*$/, '') + ']');
     } catch (e) { console.log(`  ${p.who}: try ${tries + 1} failed (${String(e.message).slice(0, 80)})`); }
   }
   return null;
@@ -72,7 +75,7 @@ for (const p of PERSONAS) {
     const r = rows.find((x) => Number(x.q) === i + 1) || {};
     const quote = String(r.quote || '').trim();
     if (/NOT ON THE PAGE/i.test(String(r.answer || '')) || quote === '') gaps.push({ q, why: 'the reader says the page does not answer it' });
-    else if (!flat.includes(norm(quote))) gaps.push({ q, why: 'the sentence the reader quoted is not on the page', quote: quote.slice(0, 140) });
+    else if (!onPage(quote)) gaps.push({ q, why: 'the sentence the reader quoted is not on the page', quote: quote.slice(0, 140) });
   });
   out.personas.push({ who: p.who, asked: p.qs.length, answered: p.qs.length - gaps.length, gaps });
   console.log(`${p.who}: ${p.qs.length - gaps.length} of ${p.qs.length} answered from the page${gaps.length ? '\n' + gaps.map((g) => `   GAP ${g.q} — ${g.why}${g.quote ? ` ("${g.quote}")` : ''}`).join('\n') : ''}`);
