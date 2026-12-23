@@ -37,7 +37,8 @@ const PERSONAS = [
     'How does the check treat half of a clause, or a clause the request forbids?',
     'Where is the source code?'] },
 ];
-const norm = (s) => String(s).toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032`\u00b4]/g, "'").replace(/[\u201c\u201d\u201e\u201f\u2033]/g, '"').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
+// words only: case, quote marks (straight or curly, single or double), dashes and spacing are not what a quote is checked on
+const norm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
 
 const c = await chrome({ width: 1360, height: 1000 });
 let page = '';

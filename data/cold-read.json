@@ -1,8 +1,8 @@
 {
  "url": "https://sjgant80-hub.github.io/trust-rail/",
  "at": "2026-12-23",
- "words": 4560,
- "how": "each buyer is a language model given only the live page text with every explainer opened; two read through the estate router (a free chain, a public job) and one through a paid public endpoint; a buyer answers by copying the sentence that shows the answer, and the script looks for that sentence on the page",
+ "words": 4563,
+ "how": "each buyer is a language model given only the live page text with every explainer opened, on the final page; they read through a paid public endpoint; a buyer answers by copying the sentence that shows the answer, and the script looks for that sentence on the page, comparing words only",
  "personas": [
   {
    "who": "ciso",
@@ -25,5 +25,6 @@
  ],
  "asked": 22,
  "answered": 22,
- "spendUsd": 0.0761
+ "spendUsd": 0.3782,
+ "spendNote": "the sum of every paid read made while building this page, including earlier reads of earlier versions of the page"
 }
